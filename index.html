@@ -38,15 +38,12 @@ h1,h2,h3,h4,p{margin:0}
 
 /* ───────────── 코르크판 배경 (화면 전체) ───────────── */
 .cork{position:fixed;inset:0;z-index:0;
+ /* 진짜 코르크 질감(img/cork.webp · 512px 타일 · 이음새 없음). 그림이 안 오면 아래 그라데이션이 남는다 */
  background:
-  radial-gradient(circle at 12% 18%,rgba(255,255,255,.10) 0 2px,transparent 3px),
-  radial-gradient(circle at 68% 42%,rgba(0,0,0,.10) 0 2px,transparent 3px),
-  radial-gradient(circle at 36% 78%,rgba(255,255,255,.08) 0 1.5px,transparent 2.5px),
-  radial-gradient(circle at 86% 86%,rgba(0,0,0,.09) 0 2px,transparent 3px),
-  radial-gradient(circle at 50% 10%,rgba(0,0,0,.07) 0 1.5px,transparent 2.5px),
+  url(img/cork.webp) repeat 0 0 / 460px 460px,
   linear-gradient(160deg,var(--cork1),#c08f55 55%,var(--cork2));
- background-size:37px 41px,53px 47px,29px 31px,61px 59px,43px 37px,100% 100%;
- box-shadow:inset 0 0 140px rgba(60,30,5,.45);
+ background-color:#c9955c;
+ box-shadow:inset 0 0 160px rgba(60,30,5,.5),inset 0 0 40px rgba(60,30,5,.25);
  transform:translate(calc(var(--px,0) * 1px),calc(var(--py,0) * 1px)) scale(1.03);transition:transform .6s ease-out}
 /* 나무 틀 = 화면 가장자리 */
 .frame{position:fixed;inset:0;z-index:30;pointer-events:none;
@@ -210,32 +207,14 @@ h1,h2,h3,h4,p{margin:0}
 .legend{display:flex;flex-wrap:wrap;gap:10px 16px;font-size:13px;color:var(--mute);margin-top:6px}
 .legend i{display:inline-block;width:14px;height:14px;vertical-align:-2px;margin-right:4px;border-radius:3px}
 
-/* 폰 판 */
-#p-phone .g{grid-template-columns:320px minmax(0,1fr);align-items:start}
-.phone{width:280px;margin:14px auto 0;aspect-ratio:9/19;border-radius:36px;background:#1a1a1f;padding:12px;box-shadow:0 18px 40px rgba(0,0,0,.4),inset 0 0 0 2px #3a3a44;position:relative;transform:rotate(-3deg)}
-.phone .scr{position:absolute;inset:12px;border-radius:26px;overflow:hidden;background:linear-gradient(170deg,#243b6b,#5b3b8a 60%,#c25a8f);color:#fff;font-family:var(--sans)}
-.phone .notch{position:absolute;left:50%;top:8px;width:84px;height:22px;margin-left:-42px;border-radius:12px;background:#1a1a1f;z-index:5}
-.s{position:absolute;inset:0;padding:48px 14px 14px;opacity:0;transform:translateX(30px);transition:opacity .5s,transform .5s var(--pop)}
-.s.on{opacity:1;transform:none}
-.s .clock{font-family:var(--disp);font-size:46px;line-height:1;text-align:center;margin-top:8px}
-.s .date{text-align:center;font-size:12px;opacity:.85;margin-top:4px}
-.ntf{margin-top:14px;display:grid;gap:8px}
-.ntf div{background:rgba(255,255,255,.16);backdrop-filter:blur(6px);border-radius:12px;padding:8px 10px;font-size:11.5px;line-height:1.4;transform:translateY(16px);opacity:0;animation:nt .5s var(--pop) forwards}
-.ntf div:nth-child(2){animation-delay:.35s}.ntf div:nth-child(3){animation-delay:.7s}.ntf div:nth-child(4){animation-delay:1.05s}
-.ntf b{display:block;font-size:11px;color:#ffe39a}
-@keyframes nt{to{transform:none;opacity:1}}
-.s.on .ntf div{animation-play-state:running}
-.apps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px 8px;margin-top:10px}
-.apps div{text-align:center;font-size:9.5px;line-height:1.2}
-.apps i{display:block;width:44px;height:44px;margin:0 auto 4px;border-radius:12px;background:var(--c,#fff);font-style:normal;font-family:var(--disp);font-size:18px;color:#fff;display:grid;place-items:center;box-shadow:0 3px 6px rgba(0,0,0,.25)}
-.feed{display:grid;gap:8px}
-.feed div{background:#fff;color:#222;border-radius:10px;padding:8px 10px;font-size:11px;line-height:1.4}
-.feed b{display:block;color:#c23b7a;font-size:10px}
-.feed small{display:block;color:#888;font-size:9.5px;margin-top:3px}
-.bar{position:absolute;left:14px;right:14px;bottom:14px;height:42px;border-radius:14px;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:space-around;font-size:10px}
-.dots{display:flex;gap:6px;justify-content:center;margin-top:10px}
-.dots i{width:8px;height:8px;border-radius:50%;background:#d9c6a8;transition:background .3s,transform .3s}
-.dots i.on{background:var(--vio);transform:scale(1.3)}
+/* 폰 판 — 체험판 iframe(phone.html = 에셋 원본 + 가짜 LT) */
+#p-phone .g{grid-template-columns:372px minmax(0,1fr);align-items:start}
+.demo{display:flex;flex-direction:column;gap:8px}
+.demo-tag{font-family:var(--hand);font-size:20px;line-height:1.2;color:#fff;background:var(--pin);padding:8px 14px;border-radius:999px;transform:rotate(-1.5deg);box-shadow:0 4px 10px rgba(0,0,0,.25);align-self:flex-start}
+.demo-tag b{font-family:var(--sans);font-size:11px;letter-spacing:.14em;margin-right:8px;background:#fff;color:var(--pin);padding:2px 7px;border-radius:999px;vertical-align:2px}
+#phoneFrame{width:100%;max-width:372px;height:920px;border:0;display:block;background:transparent;color-scheme:light;transition:height .3s}
+.demo-cap{font-size:12.5px;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.4);line-height:1.5;max-width:372px}
+.demo-cap a{color:#ffe39a}
 .applist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
 .app{display:flex;gap:10px;align-items:flex-start;background:var(--paper2);border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.45;transition:transform .2s var(--pop)}
 .app:hover{transform:translateY(-3px) rotate(-.6deg)}
@@ -326,7 +305,7 @@ h1,h2,h3,h4,p{margin:0}
 .enter .note{animation:slap .5s var(--pop) both;animation-delay:calc(.45s + var(--j) * 90ms);--cr:var(--r,0deg)}
 .pp.pin:before,.pp.tape:after{transform-origin:50% 50%}
 @media (prefers-reduced-motion:reduce){
- .boot *,.enter *,.leave *,.cork,.ev,.face,.shot,.card3d,.id,.s,.ntf div{animation:none!important;transition:none!important}
+ .boot *,.enter *,.leave *,.cork,.ev,.face,.shot,.card3d,.id{animation:none!important;transition:none!important}
  .ev{opacity:1;transform:rotate(var(--r,-1deg))}
 }
 
@@ -477,47 +456,16 @@ h1,h2,h3,h4,p{margin:0}
   <!-- ───── 폰 ───── -->
   <section class="panel" id="p-phone" role="tabpanel">
    <div class="g">
-    <div class="pp" style="--i:0">
-     <div class="phone" aria-hidden="true">
-      <div class="notch"></div>
-      <div class="scr" id="scr">
-       <div class="s on" data-s="0">
-        <div class="clock">14:00</div><div class="date">3월 2일 화요일 · 맑음 · 소극장</div>
-        <div class="ntf">
-         <div><b>연기과 사무실</b>1학년 전원, 14:00 소극장 집합 바랍니다. 사유는 묻지 마시기 바랍니다.</div>
-         <div><b>담톡 · 연기과 27</b>도초현: 뒷줄 봐. 뒷줄이 심사위원이야.</div>
-         <div><b>담톡 · 은율</b>야 너 다음이지? 떨려? 나는 안 떨리는데</div>
-         <div><b>캠타 HOT</b>OT 때 운 1학년 있냐 ㅋㅋㅋ (댓글 23)</div>
-        </div>
-       </div>
-       <div class="s" data-s="1">
-        <div class="apps">
-         <div><i style="--c:#ffb703">담</i>담톡</div><div><i style="--c:#e63946">캠</i>캠타</div><div><i style="--c:#ff4d8d">모</i>모먼트</div><div><i style="--c:#4b35c9">공</i>학과 공지</div>
-         <div><i style="--c:#0fb3a0">달</i>캘린더</div><div><i style="--c:#6c757d">연</i>연락처</div><div><i style="--c:#ff7a1a">캐</i>캐스팅표</div><div><i style="--c:#5b3b8a">빛</i>달빛 알바</div>
-        </div>
-        <div class="feed" style="margin-top:14px">
-         <div><b>다가오는 일</b>3/4 (목) 08:00 1학년 집합 · 과방<small>사유: 인사를 대충 했다</small></div>
-         <div><b>지갑</b>₩ 184,000<small>달빛 알바 시급 11,000</small></div>
-        </div>
-       </div>
-       <div class="s" data-s="2">
-        <div class="feed">
-         <div><b>캠타 · 연기과 게시판</b>어제 숲에서 넷이서 뭐 했냐<small>익명 · 댓글 41 · 공감 88</small></div>
-         <div><b>익명1</b>못 본 척하자 우리</div>
-         <div><b>익명2</b>과대가 그러라고 했음</div>
-         <div><b>익명3</b>바니걸 사진 올려 주실 분</div>
-         <div style="background:#ffe39a"><b>LUNA AIR</b>「다음 글」을 누르면 폰이 새 글을 써요. 읽은 글은 본편이 기억해요.</div>
-        </div>
-       </div>
-       <div class="bar"><span>담톡</span><span>캠타</span><span>홈</span><span>달력</span></div>
-      </div>
-     </div>
-     <div class="dots" id="dots"><i class="on"></i><i></i><i></i></div>
+    <div class="pp demo" style="--i:0">
+     <div class="demo-tag"><b>체험판</b> 직접 눌러 보세요 — 잠금 화면 손잡이를 탭하면 열려요</div>
+     <iframe id="phoneFrame" title="폰 체험판 — 작품 속 폰을 그대로 돌려 볼 수 있어요" data-src="phone.html" scrolling="no" allow="clipboard-write"></iframe>
+     <noscript><p>폰 체험판은 자바스크립트가 켜져 있어야 보여요. <a href="phone.html">따로 열기</a></p></noscript>
+     <p class="demo-cap">답장 · 글 · 댓글은 미리 써 둔 것 중에서 나와요. 작품 안에서는 루나톡의 LUNA AIR가 그 자리에서 새로 써요. <a href="phone.html" target="_blank" rel="noopener">새 창에서 크게 보기 ↗</a></p>
     </div>
     <div>
      <div class="sec paper pin pp" style="--r:.5deg;--i:1">
       <h2><b>답변마다 따라오는 폰</b><small>상태창이 아니라 진짜 폰처럼</small></h2>
-      <p>잠금 화면을 위로 밀면 홈이 나와요. 시계는 본편의 시간대로 흐르고, 날짜가 되면 캘린더의 일이 실제로 일어나요. 첫 메시지에서는 폰이 설정 화면으로 떠요. 이름 · 성별 · 자리 · 사정 · 지갑을 고르고 「이야기 시작」을 누르면 그 답변부터 폰이 붙어요.</p>
+      <p>왼쪽 폰은 작품에 들어가는 폰 그대로예요. 잠금 화면 손잡이를 탭하면 홈이 나와요. 시계는 본편의 시간대로 흐르고, 날짜가 되면 캘린더의 일이 실제로 일어나요. 첫 메시지에서는 폰이 설정 화면으로 떠요. 이름 · 성별 · 자리 · 사정 · 지갑을 고르고 「이야기 시작」을 누르면 그 답변부터 폰이 붙어요.</p>
       <ol class="steps">
        <li><b>본편이 폰을 움직여요.</b> 답변 끝의 태그 한 줄로 시각 · 장소 · 함께 있는 사람 · 새 알림 · 지갑이 바뀌어요.</li>
        <li><b>버튼을 누르면 폰이 글을 써요.</b> 담톡 답장 · 캠타 글과 댓글 · 공지 · 소문은 루나톡의 LUNA AIR가 그 자리에서 만들어요. 턴을 쓰지 않아요.</li>
@@ -535,7 +483,7 @@ h1,h2,h3,h4,p{margin:0}
        <div class="app" style="--j:5"><i style="--c:#ff7a1a">캐</i><div><b>캐스팅표</b>조 편성 뒤 열려요. 이름 · 배역 · 스태프 역할 세 칸. 당신이 연출이면 당신이 채워요.</div></div>
        <div class="app" style="--j:6"><i style="--c:#5b3b8a">빛</i><div><b>달빛 알바</b>대학로 소극장 알바 · 시급 · 지갑. 돈이 모자라면 생기는 일이 있어요.</div></div>
        <div class="app" style="--j:7"><i style="--c:#6c757d">연</i><div><b>연락처</b>열다섯 사람의 자리 · 학년 · 아이디. 모르는 사람은 아직 비어 있어요.</div></div>
-       <div class="app" style="--j:8"><i style="--c:#8d6e63">기</i><div><b>기타</b>시간표 · 학식 · 소문 폴더. 잡담은 기억에 안 올라가요.</div></div>
+       <div class="app" style="--j:8"><i style="--c:#8d6e63">나</i><div><b>나</b>지금 · 지갑 · 다가오는 일 · 기록. 「다음 날로」를 누르면 본편이 하루를 넘겨요.</div></div>
       </div>
      </div>
     </div>
@@ -836,15 +784,11 @@ $('#dprev').addEventListener('click',function(){step(-1);}); $('#dnext').addEven
 $('#dflip').addEventListener('click',function(){doss.classList.toggle('flip');});
 card3d.addEventListener('click',function(e){ if(!e.target.closest('a')) doss.classList.toggle('flip'); });
 
-/* ───────── 폰 화면 순환 ───────── */
-var phT=null, phI=0;
-function startPhone(){
- if(phT||RM)return;
- var ss=$$('.s',$('#scr')), ds=$$('#dots i');
- phT=setInterval(function(){ phI=(phI+1)%ss.length; ss.forEach(function(s,i){s.classList.toggle('on',i===phI);}); ds.forEach(function(d,i){d.classList.toggle('on',i===phI);});
-  if(phI===0){ var n=$('.ntf',ss[0]); var h=n.innerHTML; n.innerHTML=h; } }, 3800);
-}
-$('#dots').addEventListener('click',function(e){ var i=$$('#dots i').indexOf(e.target); if(i<0)return; phI=i; $$('.s',$('#scr')).forEach(function(s,k){s.classList.toggle('on',k===i);}); $$('#dots i').forEach(function(d,k){d.classList.toggle('on',k===i);}); });
+/* ───────── 폰 체험판(iframe) — 폰 탭을 처음 열 때만 불러오고, 높이는 안쪽 페이지가 알려 준다 ───────── */
+var phF=$('#phoneFrame');
+function startPhone(){ if(phF&&!phF.getAttribute('src')) phF.setAttribute('src',phF.getAttribute('data-src')); }
+window.addEventListener('message',function(e){ var d=e.data; if(d&&d.zooPhoneHeight&&phF){ var h=Math.max(600,Math.min(1400,+d.zooPhoneHeight+8)); phF.style.height=h+'px'; } });
+if(location.hash==='#phone') startPhone();
 
 /* ───────── 루나톡 단추 ───────── */
 $$('[data-luna]').forEach(function(a){ if(LUNA_URL){a.href=LUNA_URL;a.target='_blank';a.rel='noopener';} else { a.addEventListener('click',function(e){e.preventDefault(); a.textContent='공개 준비 중이에요 ✎'; setTimeout(function(){a.textContent='루나톡에서 시작하기 →';},1800);}); } });
