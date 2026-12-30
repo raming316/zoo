@@ -1,0 +1,863 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>그니까 쟤는 나를 좋아하는데 걔도 나를 좋아하고 얘는 날 싫어하는거야 좋아하는거야 도대체 모르겠네 정신나간 이놈의 학교가. — 캐스팅 보드</title>
+<meta name="description" content="한결예술대학교 연기과, 남학생은 당신 하나. 3월 OT에서 이듬해 2월까지 한 해를 보내는 루나톡 캠퍼스 시뮬레이션. 열다섯 사람 · 한 해 달력 · 답변마다 따라오는 폰.">
+<meta name="theme-color" content="#c08f55">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ramingpresent.com/zoo/">
+<meta property="og:title" content="그니까 쟤는 나를 좋아하는데 걔도 나를 좋아하고 얘는 날 싫어하는거야 좋아하는거야 도대체 모르겠네 정신나간 이놈의 학교가.">
+<meta property="og:description" content="연기과에 남학생은 당신 하나. 선배는 반말, 동기는 직진, 조교는 공지로만 말해요. 한 해를 이 과에서 보내요.">
+<meta property="og:image" content="https://ramingpresent.com/zoo/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&family=Nanum+Pen+Script&family=Gaegu:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ───────────── 색 · 글꼴 ───────────── */
+:root{
+  --ink:#2b2118; --mute:#6f5f52; --dim:#9b8b7d; --paper:#fffdf6; --paper2:#fff7e0; --line:#eadfcd;
+  --pin:#e5484d; --pink:#ff3d7f; --orange:#ff7a1a; --mint:#0fb3a0; --purple:#4b35c9; --vio:#7b5cff; --yellow:#ffd166;
+  --wood1:#8a5a34; --wood2:#5e3a1f; --cork1:#d4a56c; --cork2:#b7824b;
+  --disp:'Jua','Gowun Dodum','Malgun Gothic',sans-serif;
+  --sans:'Gowun Dodum','Malgun Gothic','Apple SD Gothic Neo',sans-serif;
+  --hand:'Nanum Pen Script','Gaegu',cursive;
+  --pop:cubic-bezier(.34,1.56,.64,1);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:#2a1b10;color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.7;word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased;min-height:100vh}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+:focus-visible{outline:3px solid var(--vio);outline-offset:3px;border-radius:4px}
+h1,h2,h3,h4,p{margin:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ───────────── 코르크판 배경 (화면 전체) ───────────── */
+.cork{position:fixed;inset:0;z-index:0;
+ background:
+  radial-gradient(circle at 12% 18%,rgba(255,255,255,.10) 0 2px,transparent 3px),
+  radial-gradient(circle at 68% 42%,rgba(0,0,0,.10) 0 2px,transparent 3px),
+  radial-gradient(circle at 36% 78%,rgba(255,255,255,.08) 0 1.5px,transparent 2.5px),
+  radial-gradient(circle at 86% 86%,rgba(0,0,0,.09) 0 2px,transparent 3px),
+  radial-gradient(circle at 50% 10%,rgba(0,0,0,.07) 0 1.5px,transparent 2.5px),
+  linear-gradient(160deg,var(--cork1),#c08f55 55%,var(--cork2));
+ background-size:37px 41px,53px 47px,29px 31px,61px 59px,43px 37px,100% 100%;
+ box-shadow:inset 0 0 140px rgba(60,30,5,.45);
+ transform:translate(calc(var(--px,0) * 1px),calc(var(--py,0) * 1px)) scale(1.03);transition:transform .6s ease-out}
+/* 나무 틀 = 화면 가장자리 */
+.frame{position:fixed;inset:0;z-index:30;pointer-events:none;
+ border:14px solid;border-image:linear-gradient(135deg,var(--wood1),var(--wood2) 45%,var(--wood1)) 1;
+ box-shadow:inset 0 0 0 2px rgba(255,220,170,.25),inset 0 10px 30px rgba(0,0,0,.35)}
+@media (max-width:600px){.frame{border-width:8px}}
+
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:28px 28px 60px}
+@media (max-width:600px){.wrap{padding:18px 14px 50px}}
+
+/* ───────────── 종이 · 압정 · 테이프 ───────────── */
+.paper{background:var(--paper);border:1px solid var(--line);border-radius:4px;box-shadow:0 6px 16px rgba(40,20,5,.28);position:relative}
+.pin:before{content:'';position:absolute;left:50%;top:-9px;width:16px;height:16px;margin-left:-8px;border-radius:50%;z-index:3;
+ background:radial-gradient(circle at 35% 30%,#ff9aa0,var(--pin) 55%,#9e1c22);box-shadow:0 3px 4px rgba(0,0,0,.35)}
+.pin.b:before{background:radial-gradient(circle at 35% 30%,#9fb6ff,#4d6cff 55%,#1f2f9e)}
+.pin.y:before{background:radial-gradient(circle at 35% 30%,#fff2a8,#f5c531 55%,#a67c00)}
+.pin.g:before{background:radial-gradient(circle at 35% 30%,#b9f5e8,#17c2a4 55%,#0a7a68)}
+.tape:after{content:'';position:absolute;left:50%;top:-10px;width:92px;height:22px;margin-left:-46px;transform:rotate(-2deg);z-index:3;
+ background:rgba(255,236,150,.78);box-shadow:0 1px 2px rgba(0,0,0,.15)}
+.tape.p:after{background:rgba(255,170,200,.8)}
+.tape.c:after{background:rgba(170,220,255,.8)}
+.pp{transform:rotate(var(--r,0deg))}
+
+/* ───────────── 머리 (보드 위쪽) ───────────── */
+.head{display:grid;grid-template-columns:340px minmax(0,1fr);gap:30px;align-items:start;margin-top:14px}
+.cover{padding:12px 12px 16px;--r:-2.4deg;transform-origin:50% 0}
+.cover .ph{border-radius:2px;overflow:hidden;background:#e9dff2;aspect-ratio:2/3;position:relative}
+.cover .ph img{width:100%;height:100%;object-fit:cover}
+.cover .ph .fb{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;color:#fff;font-family:var(--disp);font-size:22px;text-align:center;
+ background:linear-gradient(160deg,#ffb3c6,#c6b3ff 55%,#ffd166)}
+.cover .ph .fb small{font-family:var(--sans);font-size:12px;opacity:.9}
+.cover .cap{text-align:center;font-family:var(--hand);font-size:20px;color:var(--mute);margin-top:8px;line-height:1.2}
+.notice{padding:26px 28px 24px;--r:.7deg}
+.kick{font-size:13px;font-weight:700;letter-spacing:.22em;color:var(--vio);display:flex;align-items:center;gap:10px}
+.kick:after{content:'';flex:1;height:2px;background:repeating-linear-gradient(90deg,var(--vio) 0 6px,transparent 6px 11px);opacity:.5}
+.title{font-family:var(--disp);font-weight:400;font-size:clamp(28px,3.6vw,44px);line-height:1.28;margin-top:12px;letter-spacing:-.01em;
+ color:var(--purple);text-shadow:3px 3px 0 var(--yellow),0 6px 14px rgba(123,92,255,.22)}
+.title .w{display:inline-block;will-change:transform,opacity}
+.title .h1{color:var(--pink);text-shadow:3px 3px 0 #ffe1ea,0 6px 14px rgba(255,61,127,.25)}
+.title .h2{color:var(--orange);text-shadow:3px 3px 0 #ffe6cf,0 6px 14px rgba(255,122,26,.25)}
+.title .h3{color:var(--mint);text-shadow:3px 3px 0 #d6f5f0,0 6px 14px rgba(15,179,160,.25)}
+.title .h4{color:var(--ink);text-shadow:3px 3px 0 var(--yellow),0 6px 14px rgba(0,0,0,.18)}
+.lede{font-size:16px;color:var(--mute);margin-top:16px;max-width:620px}
+.chips{margin-top:14px;display:flex;flex-wrap:wrap;gap:6px 10px}
+.chip{display:inline-block;padding:4px 13px;font-family:var(--hand);font-size:19px;line-height:1.2;color:#3a2a10;transform:rotate(-1deg);
+ background:linear-gradient(90deg,rgba(255,215,120,.9),rgba(255,236,160,.9));box-shadow:0 1px 2px rgba(0,0,0,.15)}
+.chip:nth-child(2n){transform:rotate(1.2deg);background:linear-gradient(90deg,rgba(255,170,200,.85),rgba(255,200,220,.85))}
+.chip:nth-child(3n){background:linear-gradient(90deg,rgba(170,220,255,.85),rgba(200,235,255,.85))}
+.btns{margin-top:18px;display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;background:var(--vio);color:#fff;font-family:var(--disp);font-size:17px;text-decoration:none;box-shadow:0 4px 0 #563bd6;transition:transform .15s var(--pop),box-shadow .15s}
+.btn:hover{transform:translateY(-3px) rotate(-1deg);box-shadow:0 7px 0 #563bd6}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #563bd6}
+.btn.o{background:#fff;color:var(--vio);border:2px solid var(--vio);box-shadow:0 4px 0 #cfc4ff}
+.btn.o:hover{box-shadow:0 7px 0 #cfc4ff}
+.btn.pink{background:var(--pink);box-shadow:0 4px 0 #c22a5f}
+.btn.pink:hover{box-shadow:0 7px 0 #c22a5f}
+.adult{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:#c0392b;border-radius:4px;padding:2px 8px;vertical-align:middle;margin-left:6px;letter-spacing:.05em}
+
+/* ───────────── 탭 = 마스킹 테이프 ───────────── */
+.tabs{position:sticky;top:0;z-index:20;margin:34px -28px 0;padding:14px 28px 10px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;
+ background:linear-gradient(rgba(201,146,88,.96),rgba(201,146,88,.9) 70%,rgba(201,146,88,0));backdrop-filter:blur(3px)}
+.tabs::-webkit-scrollbar{display:none}
+@media (max-width:600px){.tabs{margin:24px -14px 0;padding:10px 14px 8px}}
+.tab{flex:0 0 auto;position:relative;padding:9px 18px 8px;font-family:var(--disp);font-size:17px;line-height:1.1;color:#4a3317;
+ background:rgba(255,236,160,.82);box-shadow:0 2px 3px rgba(0,0,0,.2);transform:rotate(var(--tr,-1deg));transition:transform .2s var(--pop),background .2s;white-space:nowrap}
+.tab:nth-child(2n){--tr:1.1deg;background:rgba(255,190,215,.85)}
+.tab:nth-child(3n){background:rgba(185,225,255,.85)}
+.tab:nth-child(4n){background:rgba(190,240,220,.85)}
+.tab:hover{transform:rotate(0) translateY(-3px) scale(1.04)}
+.tab[aria-selected=true]{transform:rotate(0) translateY(-2px) scale(1.08);background:#fffdf6;color:var(--purple);box-shadow:0 6px 14px rgba(40,20,5,.3)}
+.tab[aria-selected=true]:before{content:'';position:absolute;left:50%;top:-7px;width:13px;height:13px;margin-left:-6px;border-radius:50%;
+ background:radial-gradient(circle at 35% 30%,#ff9aa0,var(--pin) 55%,#9e1c22);box-shadow:0 2px 3px rgba(0,0,0,.35)}
+.tab small{display:block;font-family:var(--sans);font-size:10.5px;letter-spacing:.14em;color:var(--dim);margin-top:2px}
+
+/* ───────────── 판 (탭 내용) ───────────── */
+.stage{position:relative;margin-top:26px;min-height:420px}
+.panel{display:none}
+.panel.on{display:block}
+.panel .g{display:grid;gap:22px 20px}
+.sec{padding:22px 24px 22px}
+.sec h2{font-family:var(--disp);font-weight:400;font-size:24px;line-height:1.2;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.sec h2 b{font-weight:400;padding:0 6px;background:linear-gradient(transparent 55%,rgba(255,207,92,.75) 55%)}
+.sec h2 small{font-family:var(--sans);font-size:13px;color:var(--mute);font-weight:400}
+.sec p{margin-top:10px;font-size:15px}
+.sec p+p{margin-top:8px}
+.note{font-family:var(--hand);font-size:22px;line-height:1.25;color:#4a3317;background:var(--paper2);padding:14px 16px 12px;box-shadow:0 4px 10px rgba(40,20,5,.22);position:relative}
+.note.pink{background:#ffe3ec}.note.blue{background:#e2f0ff}.note.mint{background:#dcf7f1}.note.lilac{background:#ece4ff}
+.note b{display:block;font-size:17px;font-family:var(--disp);margin-bottom:4px;color:var(--purple)}
+.quote{font-family:var(--hand);font-size:24px;line-height:1.25;color:var(--purple);margin:14px 0 4px;padding-left:14px;border-left:4px solid var(--yellow)}
+.quote small{display:block;font-family:var(--sans);font-size:12.5px;color:var(--dim);margin-top:4px}
+.rule{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
+.rule li{display:flex;gap:10px;align-items:flex-start;font-size:15px}
+.rule li i{flex:0 0 26px;height:26px;border-radius:50%;background:var(--yellow);font-style:normal;font-family:var(--disp);display:grid;place-items:center;font-size:14px;color:#4a3317}
+.steps{counter-reset:s;list-style:none;padding:0;margin:14px 0 0;display:grid;gap:12px}
+.steps li{counter-increment:s;padding:12px 14px 12px 54px;position:relative;background:var(--paper2);border-radius:6px;font-size:15px}
+.steps li:before{content:counter(s);position:absolute;left:12px;top:10px;width:30px;height:30px;border-radius:50%;background:var(--vio);color:#fff;font-family:var(--disp);display:grid;place-items:center;font-size:16px}
+.steps li b{color:var(--purple)}
+
+/* 소개 판 */
+#p-intro .g{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
+.air{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+.air .note{transform:rotate(var(--r))}
+.air .note:nth-child(1){--r:-1.5deg}.air .note:nth-child(2){--r:1.2deg}.air .note:nth-child(3){--r:.8deg}.air .note:nth-child(4){--r:-1deg}
+
+/* 캐스팅 판 */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 18px}
+.fil{padding:6px 14px;border-radius:999px;border:2px solid var(--line);background:#fff;font-size:14px;color:var(--mute);transition:all .15s}
+.fil:hover{border-color:var(--vio);color:var(--purple)}
+.fil[aria-pressed=true]{background:var(--vio);border-color:var(--vio);color:#fff}
+.faces{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:26px 18px;padding:14px 6px 6px}
+.face{display:block;text-align:left;background:#fff;padding:8px 8px 10px;box-shadow:0 4px 10px rgba(40,20,5,.25);position:relative;
+ transform:rotate(var(--r));transition:transform .25s var(--pop),box-shadow .25s;will-change:transform}
+.face:nth-child(odd){--r:-2deg}.face:nth-child(even){--r:1.6deg}.face:nth-child(5n){--r:-.6deg}.face:nth-child(7n){--r:2.4deg}
+.face:hover,.face:focus-visible{transform:rotate(0) translateY(-8px) scale(1.05);box-shadow:0 16px 28px rgba(40,20,5,.35);z-index:2}
+.face:after{content:'';position:absolute;left:50%;top:-8px;width:40px;height:14px;margin-left:-20px;background:rgba(255,236,150,.85);transform:rotate(-6deg)}
+.face span{display:block}
+.face .ph{aspect-ratio:1/1;background:var(--c1,#efe7f6);position:relative;overflow:hidden}
+.face .ph img{width:100%;height:100%;object-fit:cover}
+.face .ph .fb{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--disp);font-size:44px;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.2);background:linear-gradient(160deg,var(--c1),var(--c2))}
+.face .nm{display:block;font-family:var(--disp);font-size:17px;margin-top:8px;line-height:1.2}
+.face .sb{display:block;font-size:12px;color:var(--dim);line-height:1.3}
+.face .nk{position:absolute;right:-6px;top:10px;font-family:var(--hand);font-size:17px;color:var(--pink);background:#fff;padding:0 6px;transform:rotate(8deg);box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.face.hide{display:none}
+
+/* 자리 판 — 학생증 */
+.ids{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:16px;perspective:1200px}
+.id{position:relative;aspect-ratio:1.6/1;cursor:pointer;transform-style:preserve-3d;transition:transform .7s var(--pop)}
+.id.flip{transform:rotateY(180deg)}
+.id>div{position:absolute;inset:0;backface-visibility:hidden;border-radius:10px;padding:14px 16px;box-shadow:0 6px 14px rgba(40,20,5,.28)}
+.id .f{background:linear-gradient(160deg,#fff,#f3edff);border:1px solid #ddd1ff;display:flex;flex-direction:column}
+.id .f .u{font-size:10px;letter-spacing:.16em;color:var(--vio);font-weight:700;max-width:58%;line-height:1.3}
+.id .f .n{font-family:var(--disp);font-size:22px;color:var(--purple);margin-top:auto;line-height:1.15}
+.id .f .n small{display:block;font-family:var(--sans);font-size:12px;color:var(--mute)}
+.id .f .pic{position:absolute;right:14px;top:14px;width:34%;aspect-ratio:3/4;border-radius:6px;background:linear-gradient(160deg,#ffd6e3,#d5c8ff);display:grid;place-items:center;font-family:var(--disp);color:#fff;font-size:28px}
+.id .f .stamp{position:absolute;left:14px;bottom:50px;font-family:var(--hand);font-size:17px;color:var(--mint);border:2px solid var(--mint);border-radius:4px;padding:0 6px;transform:rotate(-8deg);opacity:.8}
+.id .b{background:var(--paper2);transform:rotateY(180deg);font-size:13.5px;line-height:1.55;overflow:auto}
+.id .b b{display:block;font-family:var(--disp);font-size:15px;color:var(--purple);margin-bottom:4px;font-weight:400}
+.id .b .t{font-size:11px;color:var(--dim);margin-top:6px}
+.tip{font-family:var(--hand);font-size:20px;color:var(--mute);margin-top:12px}
+
+/* 한 해 판 — 줄자 달력 */
+.strip{position:relative;margin-top:16px;overflow-x:auto;overflow-y:hidden;cursor:grab;scrollbar-width:thin;padding:40px 0 16px;user-select:none;-webkit-user-select:none}
+.strip.drag{cursor:grabbing}
+.months{display:flex;gap:0;min-width:max-content;padding:0 10px}
+.mon{width:280px;flex:0 0 auto;position:relative;padding:0 8px 0 0}
+.mon .tapebar{height:36px;position:relative;font-family:var(--disp);font-size:18px;display:flex;align-items:center;padding-left:12px;color:#4a3317;
+ background:repeating-linear-gradient(90deg,transparent 0 27px,rgba(0,0,0,.25) 27px 28px),linear-gradient(#ffe39a,#ffd166)}
+.mon .tapebar:after{content:'';position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(0,0,0,.15)}
+.mon.s1 .tapebar{background:repeating-linear-gradient(90deg,transparent 0 27px,rgba(0,0,0,.25) 27px 28px),linear-gradient(#ffd3e0,#ffb3c6)}
+.mon.s2 .tapebar{background:repeating-linear-gradient(90deg,transparent 0 27px,rgba(0,0,0,.25) 27px 28px),linear-gradient(#cfe9ff,#a9d5ff)}
+.mon.s3 .tapebar{background:repeating-linear-gradient(90deg,transparent 0 27px,rgba(0,0,0,.25) 27px 28px),linear-gradient(#ffe0b8,#ffc38a)}
+.mon.s4 .tapebar{background:repeating-linear-gradient(90deg,transparent 0 27px,rgba(0,0,0,.25) 27px 28px),linear-gradient(#e6e9ff,#c9d0ff)}
+.mon .tapebar small{font-family:var(--sans);font-size:11px;margin-left:8px;color:var(--mute);letter-spacing:.1em}
+.evs{display:flex;flex-direction:column;gap:10px;padding:16px 10px 6px 4px;min-height:150px}
+.ev{font-family:var(--hand);font-size:19px;line-height:1.2;padding:9px 10px 8px 12px;background:var(--paper2);box-shadow:0 3px 8px rgba(40,20,5,.22);transform:rotate(var(--r,-1deg)) translateY(14px);opacity:0;transition:transform .5s var(--pop),opacity .4s;position:relative}
+.ev.in{opacity:1;transform:rotate(var(--r,-1deg)) translateY(0)}
+.ev:nth-child(2n){--r:1.2deg;background:#ffe3ec}.ev:nth-child(3n){--r:-.5deg;background:#e2f0ff}
+.ev b{display:block;font-family:var(--sans);font-size:11.5px;color:var(--pink);font-weight:700;letter-spacing:.05em}
+.ev.big{background:#ffefb0;font-size:21px}
+.ev.big:before{content:'';position:absolute;left:50%;top:-7px;width:11px;height:11px;margin-left:-5px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff9aa0,var(--pin) 55%,#9e1c22);box-shadow:0 2px 3px rgba(0,0,0,.3)}
+.legend{display:flex;flex-wrap:wrap;gap:10px 16px;font-size:13px;color:var(--mute);margin-top:6px}
+.legend i{display:inline-block;width:14px;height:14px;vertical-align:-2px;margin-right:4px;border-radius:3px}
+
+/* 폰 판 */
+#p-phone .g{grid-template-columns:320px minmax(0,1fr);align-items:start}
+.phone{width:280px;margin:14px auto 0;aspect-ratio:9/19;border-radius:36px;background:#1a1a1f;padding:12px;box-shadow:0 18px 40px rgba(0,0,0,.4),inset 0 0 0 2px #3a3a44;position:relative;transform:rotate(-3deg)}
+.phone .scr{position:absolute;inset:12px;border-radius:26px;overflow:hidden;background:linear-gradient(170deg,#243b6b,#5b3b8a 60%,#c25a8f);color:#fff;font-family:var(--sans)}
+.phone .notch{position:absolute;left:50%;top:8px;width:84px;height:22px;margin-left:-42px;border-radius:12px;background:#1a1a1f;z-index:5}
+.s{position:absolute;inset:0;padding:48px 14px 14px;opacity:0;transform:translateX(30px);transition:opacity .5s,transform .5s var(--pop)}
+.s.on{opacity:1;transform:none}
+.s .clock{font-family:var(--disp);font-size:46px;line-height:1;text-align:center;margin-top:8px}
+.s .date{text-align:center;font-size:12px;opacity:.85;margin-top:4px}
+.ntf{margin-top:14px;display:grid;gap:8px}
+.ntf div{background:rgba(255,255,255,.16);backdrop-filter:blur(6px);border-radius:12px;padding:8px 10px;font-size:11.5px;line-height:1.4;transform:translateY(16px);opacity:0;animation:nt .5s var(--pop) forwards}
+.ntf div:nth-child(2){animation-delay:.35s}.ntf div:nth-child(3){animation-delay:.7s}.ntf div:nth-child(4){animation-delay:1.05s}
+.ntf b{display:block;font-size:11px;color:#ffe39a}
+@keyframes nt{to{transform:none;opacity:1}}
+.s.on .ntf div{animation-play-state:running}
+.apps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px 8px;margin-top:10px}
+.apps div{text-align:center;font-size:9.5px;line-height:1.2}
+.apps i{display:block;width:44px;height:44px;margin:0 auto 4px;border-radius:12px;background:var(--c,#fff);font-style:normal;font-family:var(--disp);font-size:18px;color:#fff;display:grid;place-items:center;box-shadow:0 3px 6px rgba(0,0,0,.25)}
+.feed{display:grid;gap:8px}
+.feed div{background:#fff;color:#222;border-radius:10px;padding:8px 10px;font-size:11px;line-height:1.4}
+.feed b{display:block;color:#c23b7a;font-size:10px}
+.feed small{display:block;color:#888;font-size:9.5px;margin-top:3px}
+.bar{position:absolute;left:14px;right:14px;bottom:14px;height:42px;border-radius:14px;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:space-around;font-size:10px}
+.dots{display:flex;gap:6px;justify-content:center;margin-top:10px}
+.dots i{width:8px;height:8px;border-radius:50%;background:#d9c6a8;transition:background .3s,transform .3s}
+.dots i.on{background:var(--vio);transform:scale(1.3)}
+.applist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.app{display:flex;gap:10px;align-items:flex-start;background:var(--paper2);border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.45;transition:transform .2s var(--pop)}
+.app:hover{transform:translateY(-3px) rotate(-.6deg)}
+.app i{flex:0 0 38px;height:38px;border-radius:11px;background:var(--c);color:#fff;font-style:normal;font-family:var(--disp);font-size:16px;display:grid;place-items:center;box-shadow:0 3px 6px rgba(0,0,0,.2)}
+.app b{display:block;font-family:var(--disp);font-weight:400;font-size:15px;color:var(--ink)}
+
+/* 장면 판 */
+.shots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 16px;padding:14px 8px 6px}
+.shot{aspect-ratio:3/4;border:6px solid #fff;box-shadow:0 4px 10px rgba(40,20,5,.25);position:relative;background:linear-gradient(160deg,var(--c1,#e6ddf0),var(--c2,#cbb9e6));overflow:hidden;cursor:zoom-in;
+ transform:rotate(var(--r));transition:transform .25s var(--pop),box-shadow .25s}
+.shot:nth-child(odd){--r:1.5deg}.shot:nth-child(even){--r:-1.8deg}.shot:nth-child(3n){--r:.6deg}
+.shot:hover{transform:rotate(0) scale(1.04);box-shadow:0 14px 26px rgba(40,20,5,.35);z-index:2}
+.shot:before{content:'';position:absolute;left:50%;top:-12px;width:12px;height:12px;margin-left:-6px;border-radius:50%;z-index:2;background:radial-gradient(circle at 35% 30%,#ff9aa0,#e5484d 55%,#9e1c22);box-shadow:0 2px 3px rgba(0,0,0,.35)}
+.shot img{width:100%;height:100%;object-fit:cover}
+.shot .fb{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--hand);font-size:22px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.25);text-align:center;padding:10px}
+
+/* 시작 판 */
+.start-g{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.updates{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px;font-size:14px}
+.updates li{display:flex;gap:10px}
+.updates li b{flex:0 0 92px;font-family:var(--hand);font-size:19px;color:var(--pink);line-height:1.2}
+.logo{width:min(70%,360px);margin:22px auto 0;transform:rotate(-3deg);filter:drop-shadow(0 4px 8px rgba(40,20,5,.35))}
+
+/* 바닥 */
+.foot{position:relative;z-index:1;text-align:center;color:#fff3e0;font-size:12.5px;padding:10px 20px 40px;text-shadow:0 1px 2px rgba(0,0,0,.4)}
+.foot a{color:#ffe39a}
+.visits{margin-top:6px;min-height:1.6em;color:#ffe39a}
+
+/* ───────────── 인물 카드 모달 (폴라로이드가 날아와 뒤집힘) ───────────── */
+.dimmer{position:fixed;inset:0;z-index:40;background:rgba(40,20,5,.55);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .35s}
+.dimmer.on{opacity:1;pointer-events:auto}
+.doss{position:fixed;left:50%;top:50%;z-index:41;width:min(92vw,760px);height:min(86vh,520px);margin:calc(min(86vh,520px) / -2) 0 0 calc(min(92vw,760px) / -2);perspective:1600px;pointer-events:none;visibility:hidden;opacity:0;transition:opacity .25s,visibility 0s .4s}
+.doss.on{pointer-events:auto;visibility:visible;opacity:1;transition:opacity .2s,visibility 0s}
+.card3d{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .7s var(--pop)}
+.doss.flip .card3d{transform:rotateY(180deg)}
+.side{position:absolute;inset:0;backface-visibility:hidden;border-radius:6px;box-shadow:0 30px 60px rgba(0,0,0,.45)}
+.side.front{background:#fff;padding:18px;display:grid;grid-template-rows:1fr auto;gap:10px}
+.side.front .ph{background:linear-gradient(160deg,var(--c1,#eee),var(--c2,#ccc));position:relative;overflow:hidden}
+.side.front .ph img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.side.front .ph .fb{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--disp);font-size:110px;color:#fff;text-shadow:0 4px 12px rgba(0,0,0,.2)}
+.side.front .cap{font-family:var(--hand);font-size:26px;text-align:center;color:var(--mute);line-height:1.1}
+.side.back{background:var(--paper);transform:rotateY(180deg);padding:26px 30px;overflow:auto;display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;align-content:start}
+.side.back .mini{aspect-ratio:3/4;background:linear-gradient(160deg,var(--c1),var(--c2));border:6px solid #fff;box-shadow:0 4px 10px rgba(0,0,0,.2);transform:rotate(-3deg);position:relative;overflow:hidden}
+.side.back .mini img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.side.back .mini .fb{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--disp);font-size:54px;color:#fff}
+.side.back .meta{font-size:12px;color:var(--dim);margin-top:10px;line-height:1.5;text-align:center;font-family:var(--sans)}
+.side.back h3{font-family:var(--disp);font-weight:400;font-size:30px;color:var(--purple);line-height:1.1}
+.side.back h3 small{font-family:var(--sans);font-size:13px;color:var(--mute);margin-left:8px}
+.side.back .stamp{position:absolute;right:28px;top:22px;font-family:var(--hand);font-size:28px;color:var(--pink);border:3px solid var(--pink);border-radius:6px;padding:0 10px;transform:rotate(12deg) scale(0);opacity:.85;line-height:1.2;transition:transform .5s var(--pop) .5s}
+.doss.flip .stamp{transform:rotate(12deg) scale(1)}
+.side.back .line{font-size:15.5px;margin-top:10px}
+.side.back .tags{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px}
+.side.back .tags span{font-size:12px;padding:3px 10px;border-radius:999px;background:#f1ebff;color:var(--purple)}
+.side.back .kv{margin-top:12px;font-size:13px;color:var(--mute);display:grid;grid-template-columns:auto 1fr;gap:4px 10px}
+.side.back .kv b{color:var(--ink);font-weight:700}
+.dnav{position:absolute;left:0;right:0;bottom:-54px;display:flex;justify-content:center;gap:10px}
+.dnav button{padding:9px 16px;border-radius:999px;background:#fff;color:var(--purple);font-family:var(--disp);font-size:15px;box-shadow:0 4px 0 #cfc4ff;transition:transform .15s var(--pop)}
+.dnav button:hover{transform:translateY(-3px)}
+.dclose{position:absolute;right:-12px;top:-12px;width:40px;height:40px;border-radius:50%;background:var(--pink);color:#fff;font-size:22px;line-height:1;box-shadow:0 4px 10px rgba(0,0,0,.3);display:grid;place-items:center;z-index:5}
+
+/* 라이트박스 */
+.lb{position:fixed;inset:0;z-index:45;display:none;place-items:center;background:rgba(40,20,5,.75);backdrop-filter:blur(3px)}
+.lb.on{display:grid}
+.lb figure{margin:0;background:#fff;padding:12px 12px 18px;box-shadow:0 30px 60px rgba(0,0,0,.5);max-width:min(92vw,560px);transform:rotate(-1.5deg)}
+.lb .ph{aspect-ratio:3/4;width:min(88vw,520px);background:linear-gradient(160deg,var(--c1,#e6ddf0),var(--c2,#cbb9e6));position:relative;overflow:hidden}
+.lb .ph img{width:100%;height:100%;object-fit:cover}
+.lb figcaption{font-family:var(--hand);font-size:24px;text-align:center;color:var(--mute);margin-top:8px;line-height:1.1}
+
+/* ───────────── 등장 · 전환 애니메이션 ───────────── */
+@keyframes pinin{0%{opacity:0;transform:translateY(-70px) rotate(calc(var(--r,0deg) - 6deg))}60%{opacity:1;transform:translateY(8px) rotate(calc(var(--r,0deg) + 1.5deg))}80%{transform:translateY(-3px) rotate(calc(var(--r,0deg) - .6deg))}100%{opacity:1;transform:translateY(0) rotate(var(--r,0deg))}}
+@keyframes swing{0%{transform:rotate(-9deg)}30%{transform:rotate(2deg)}55%{transform:rotate(-4.5deg)}75%{transform:rotate(-1.2deg)}100%{transform:rotate(var(--r,-2.4deg))}}
+@keyframes stamp{0%{opacity:0;transform:scale(1.7) rotate(-4deg);filter:blur(6px)}70%{opacity:1;transform:scale(.96) rotate(.5deg);filter:blur(0)}100%{opacity:1;transform:none}}
+@keyframes slap{0%{opacity:0;transform:scale(1.8) rotate(-12deg)}100%{opacity:1;transform:scale(1) rotate(var(--cr,-1deg))}}
+@keyframes fall{0%{opacity:1;transform:translateY(0) rotate(var(--r,0deg))}20%{transform:translateY(-10px) rotate(calc(var(--r,0deg) + 3deg))}100%{opacity:0;transform:translateY(110vh) rotate(calc(var(--r,0deg) + var(--fr,22deg)))}}
+@keyframes pinpop{0%{transform:scale(0)}70%{transform:scale(1.35)}100%{transform:scale(1)}}
+.boot .cover{animation:swing 1.6s .25s var(--pop) both;transform-origin:50% 0}
+.boot .notice{animation:pinin .9s .1s var(--pop) both}
+.boot .pin:before{animation:pinpop .45s var(--pop) both;animation-delay:.75s}
+.boot .title .w{animation:stamp .55s both;animation-delay:calc(.55s + var(--i) * 55ms)}
+.boot .chip{animation:slap .5s var(--pop) both;animation-delay:calc(1.2s + var(--i) * 90ms)}
+.boot .tab{animation:slap .45s var(--pop) both;animation-delay:calc(1.4s + var(--i) * 60ms);--cr:var(--tr,-1deg)}
+.enter .pp{animation:pinin .75s var(--pop) both;animation-delay:calc(var(--i) * 80ms)}
+.enter .pp.pin:before,.enter .pp.tape:after{animation:pinpop .4s var(--pop) both;animation-delay:calc(var(--i) * 80ms + .45s)}
+.leave .pp{animation:fall .55s cubic-bezier(.5,0,.9,.4) both;animation-delay:calc(var(--i) * 45ms);pointer-events:none}
+.enter .face,.enter .shot{animation:pinin .6s var(--pop) both;animation-delay:calc(.25s + var(--j) * 40ms)}
+.enter .id{animation:pinin .6s var(--pop) both;animation-delay:calc(.3s + var(--j) * 90ms)}
+.enter .app{animation:pinin .5s var(--pop) both;animation-delay:calc(.4s + var(--j) * 60ms)}
+.enter .note{animation:slap .5s var(--pop) both;animation-delay:calc(.45s + var(--j) * 90ms);--cr:var(--r,0deg)}
+.pp.pin:before,.pp.tape:after{transform-origin:50% 50%}
+@media (prefers-reduced-motion:reduce){
+ .boot *,.enter *,.leave *,.cork,.ev,.face,.shot,.card3d,.id,.s,.ntf div{animation:none!important;transition:none!important}
+ .ev{opacity:1;transform:rotate(var(--r,-1deg))}
+}
+
+/* ───────────── 태블릿 · 폰 ───────────── */
+@media (max-width:1000px){
+ .head{grid-template-columns:280px minmax(0,1fr);gap:20px}
+ #p-intro .g,#p-phone .g,.start-g{grid-template-columns:minmax(0,1fr)}
+ .faces{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .ids{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .applist{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .shots{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .side.back{grid-template-columns:120px minmax(0,1fr)}
+}
+@media (max-width:600px){
+ .head{grid-template-columns:minmax(0,1fr);gap:16px;margin-top:6px}
+ .cover{--r:-1.2deg;margin:10px 6px 0;padding:8px 8px 10px}
+ .cover .ph{aspect-ratio:4/3}
+ .notice{padding:20px 18px 18px;--r:0deg}
+ .title{font-size:27px}
+ .lede{font-size:14.5px}
+ .btn{flex:1 1 auto;justify-content:center}
+ .sec{padding:18px 16px}
+ .sec h2{font-size:21px}
+ .air{grid-template-columns:1fr}
+ .faces{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 10px}
+ .face .nm{font-size:15px}
+ .ids{grid-template-columns:1fr}
+ .id{aspect-ratio:1.7/1}
+ .mon{width:230px}
+ .phone{transform:none;width:250px}
+ .applist{grid-template-columns:1fr}
+ .shots{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .doss{width:94vw;height:82vh;margin:-41vh 0 0 -47vw}
+ .side.back{grid-template-columns:1fr;padding:20px 18px;gap:12px}
+ .side.back .mini{width:46%;margin:0 auto}
+ .side.back .stamp{font-size:22px;right:16px;top:14px}
+ .dnav{bottom:-50px}
+ .dnav button{font-size:14px;padding:8px 14px}
+ .pp,.face,.shot,.note{--r:0deg}
+}
+</style>
+</head>
+<body class="boot">
+<div class="cork" aria-hidden="true"></div>
+<div class="frame" aria-hidden="true"></div>
+
+<div class="wrap">
+ <!-- ───── 머리 ───── -->
+ <header class="head">
+  <div class="cover paper pin pp">
+   <div class="ph"><img src="img/cover_pc.webp" alt="" class="pc" onerror="this.style.display='none'"><div class="fb"><span>표지</span><small>그림 준비 중 · PC 세로 / 폰 가로</small></div></div>
+   <div class="cap">2027 연기과 제작실습 · 캐스팅 보드</div>
+  </div>
+  <div class="notice paper pin b pp">
+   <div class="kick">CASTING BOARD · 한결예술대학교 연기과</div>
+   <h1 class="title" id="title">그니까 <b class="h1">쟤</b>는 나를 좋아하는데 <b class="h2">걔</b>도 나를 좋아하고 <b class="h3">얘</b>는 날 싫어하는거야 좋아하는거야 도대체 모르겠네 정신나간 <b class="h4">이놈의 학교가.</b></h1>
+   <p class="lede">연기과에 남학생은 당신 하나예요. 선배는 반말, 동기는 직진, 조교는 공지로만 말해요. 3월 OT에서 이듬해 2월까지, 한 해를 이 과에서 보내요. <span class="adult">20세 이상</span></p>
+   <div class="chips"><span class="chip" style="--i:0">인물 15명</span><span class="chip" style="--i:1">한 해 달력</span><span class="chip" style="--i:2">폰 · 담톡 · 캠타 · 모먼트</span><span class="chip" style="--i:3">여성 유저도</span><span class="chip" style="--i:4">시작 자리 8가지</span><span class="chip" style="--i:5">루나톡 전용</span></div>
+   <div class="btns"><a class="btn pink" id="go1" href="#" data-luna>루나톡에서 시작하기 →</a><button class="btn o" data-go="cast">캐스팅 보기</button></div>
+  </div>
+ </header>
+
+ <!-- ───── 탭 ───── -->
+ <nav class="tabs" role="tablist" aria-label="항목">
+  <button class="tab" role="tab" data-tab="intro" style="--i:0">소개<small>ABOUT</small></button>
+  <button class="tab" role="tab" data-tab="cast" style="--i:1">캐스팅<small>CAST · 15</small></button>
+  <button class="tab" role="tab" data-tab="seat" style="--i:2">당신의 자리<small>YOUR SEAT</small></button>
+  <button class="tab" role="tab" data-tab="year" style="--i:3">한 해<small>CALENDAR</small></button>
+  <button class="tab" role="tab" data-tab="phone" style="--i:4">폰<small>PHONE</small></button>
+  <button class="tab" role="tab" data-tab="shots" style="--i:5">장면<small>SCENES</small></button>
+  <button class="tab" role="tab" data-tab="start" style="--i:6">시작하기<small>PLAY</small></button>
+ </nav>
+
+ <main class="stage" id="stage">
+
+  <!-- ───── 소개 ───── -->
+  <section class="panel" id="p-intro" role="tabpanel">
+   <div class="g">
+    <div>
+     <div class="sec paper pin pp" style="--r:-.5deg;--i:0">
+      <h2><b>어떤 이야기인가요?</b><small>정해진 줄거리 없음 · 달력에 적힌 일은 날짜가 되면 일어나요</small></h2>
+      <p>서울 어딘가의 사립대 「한결예술대학교」 연기과. 연극만 하는 과예요. 한 학년 서른 명에 여초 9:1, 서열은 나이가 아니라 학년이고, 재수 · 삼수가 흔해서 스무 살 선배가 스물다섯 후배에게 반말을 해요.</p>
+      <p>2027년 3월 2일 오후 두 시, 소극장. 신입생은 한 명씩 무대에 올라 입시 때 했던 연기를 그대로 다시 하고, 이름을 크게 말하고, 90도로 인사한 뒤 내려와요. 그게 전부라고 했어요. 그게 전부일 리가 없었죠.</p>
+      <div class="quote">「이 과는 동물원이고 사육사가 없다.」<small>— 커스텀 시작의 첫 줄</small></div>
+      <p>그 뒤로는 당신이 정해요. 주막에서 필름이 끊기고, 다음 날 단톡에 「어제 누구 집에서 잤냐」가 올라오고, 조 편성 · 캐스팅 · MT · 축제 주점 · 공연이 달력대로 찾아와요. 누구와 엮일지는 안 정해져 있어요. 쟤 · 걔 · 얘는 플레이 중 누구든 돼요.</p>
+     </div>
+     <div class="sec paper tape pp" style="--r:.6deg;--i:1;margin-top:22px">
+      <h2><b>이 과의 규칙</b><small>게임 규칙이기도 해요</small></h2>
+      <ul class="rule">
+       <li><i>1</i><div><b>똥군기.</b> 공석에선 90도 + 「안녕하십니까 선배님」. 인사를 대충 했다, 청소를 대충 했다, 연기를 진심으로 안 한다 — 별것 아닌 일로 집합이 걸려요. 집행자는 4학년 전체 과대표.</div></li>
+       <li><i>2</i><div><b>제작실습.</b> 조를 짜서 연극 한 편을 올려요. 조장이 곧 연출이고, 배역은 연출 마음. 연출을 꼬시면 배역은 따 놓은 당상 — 그래서 당신이 연출이 되는 순간 모두가 당신을 꼬셔요. 사람이 적어 연출도 무대에 서요.</div></li>
+       <li><i>3</i><div><b>학점인정제.</b> 외부 공연을 뛰면 학점 일부를 채워 줘요. 그래서 학교에 60~70%만 나오는 사람이 있어요. 당신도 그 자리를 고를 수 있어요.</div></li>
+       <li><i>4</i><div><b>다 알지만 아무도 말 안 해요.</b> 교수에 관한 일은 과 전체가 알아요. 파묻으려는 것도 아니고, 그냥 안 해요. 이게 이 과의 공기예요.</div></li>
+      </ul>
+     </div>
+    </div>
+    <div>
+     <div class="sec paper pin y pp" style="--r:.8deg;--i:2">
+      <h2><b>과의 공기</b></h2>
+      <div class="air">
+       <div class="note pink" style="--j:0"><b>여초 9:1</b>남학생은 당신 하나. 유저가 여성이면 과에 남학생은 0명이에요.</div>
+       <div class="note blue" style="--j:1"><b>회전문</b>애인이 하루아침에 바뀌어요. 다들 한 번씩 사귀었다 헤어진 사이.</div>
+       <div class="note mint" style="--j:2"><b>직설</b>「잤어?」 「얼마 받았어?」가 평균. 돌려 말하는 사람이 오히려 눈에 띄어요.</div>
+       <div class="note lilac" style="--j:3"><b>전력 코미디</b>어두운 일도 웃기게 굴러가요. 다만 성인 작품이라 그 밑에 성인 장면이 있어요.</div>
+      </div>
+     </div>
+     <div class="sec paper pin g pp" style="--r:-.7deg;--i:3;margin-top:22px">
+      <h2><b>여성 유저도</b></h2>
+      <p>유저가 여성이면 그냥 백합으로 자연스럽게 가요. 조교수의 「개인 지도」도 그대로 와요. 전 애인 장서아도 그대로 모델과 2학년이에요.</p>
+      <p style="color:var(--mute);font-size:13.5px">이름 · 성별 · 자리는 첫 화면의 폰에서 골라요. 본문에서 따로 적을 필요 없어요.</p>
+     </div>
+    </div>
+   </div>
+  </section>
+
+  <!-- ───── 캐스팅 ───── -->
+  <section class="panel" id="p-cast" role="tabpanel">
+   <div class="sec paper pin pp" style="--r:-.4deg;--i:0">
+    <h2><b>CAST · 열다섯 사람</b><small>주연 없음 · 전원 같은 볼륨 · 얼굴을 누르면 카드가 날아와요</small></h2>
+    <div class="filters" id="filters">
+     <button class="fil" aria-pressed="true" data-f="all">전부</button><button class="fil" aria-pressed="false" data-f="1">1학년</button><button class="fil" aria-pressed="false" data-f="2">2학년</button><button class="fil" aria-pressed="false" data-f="3">3 · 4학년</button><button class="fil" aria-pressed="false" data-f="staff">교직원</button><button class="fil" aria-pressed="false" data-f="out">과 밖</button>
+    </div>
+    <div class="faces" id="faces"></div>
+    <p class="tip" style="margin-top:18px">← → 키로 옆 사람으로 넘어가요. 기본 시작(신입생)에선 도초현 · 이은율 · 신해원 · 김가람 · 길다정을 먼저 만나요.</p>
+   </div>
+  </section>
+
+  <!-- ───── 당신의 자리 ───── -->
+  <section class="panel" id="p-seat" role="tabpanel">
+   <div class="sec paper pin b pp" style="--r:.5deg;--i:0">
+    <h2><b>당신의 자리 — 여덟 가지</b><small>학생증을 누르면 뒤집혀요</small></h2>
+    <p>시작 상황은 둘뿐이에요. <b>신입생</b>(기본)은 OT 소극장에서 시작하고, <b>커스텀</b>은 3월 2일 아침 서울에서 당신이 누구인지부터 정해요. 자리에 따라 폰의 단톡방 · 공지 · 사람들이 당신을 부르는 말이 달라져요.</p>
+    <div class="ids" id="ids"></div>
+    <p class="tip">신입생 시작의 선택지는 현역 · 재수 · 삼수 · 직접 적기. 편입 · 복학 · 조교는 커스텀에서 골라요.</p>
+   </div>
+  </section>
+
+  <!-- ───── 한 해 ───── -->
+  <section class="panel" id="p-year" role="tabpanel">
+   <div class="sec paper tape c pp" style="--r:-.4deg;--i:0">
+    <h2><b>한 해 달력</b><small>2027년 3월 OT → 2028년 2월 학위수여식 · 옆으로 끌어 보세요</small></h2>
+    <p>과 사람 누구나 아는 날들이에요. 폰 캘린더에도 똑같이 들어 있어요. 날짜 사이사이에 무슨 일이 생길지는 적혀 있지 않아요. 당신이 끼어들면 결과가 달라져요.</p>
+    <div class="strip" id="strip"><div class="months" id="months"></div></div>
+    <div class="legend"><span><i style="background:#ffb3c6"></i>1학기</span><span><i style="background:#a9d5ff"></i>여름방학</span><span><i style="background:#ffc38a"></i>2학기</span><span><i style="background:#c9d0ff"></i>겨울 · 졸업</span><span>압정 꽂힌 메모 = 큰 행사</span></div>
+   </div>
+  </section>
+
+  <!-- ───── 폰 ───── -->
+  <section class="panel" id="p-phone" role="tabpanel">
+   <div class="g">
+    <div class="pp" style="--i:0">
+     <div class="phone" aria-hidden="true">
+      <div class="notch"></div>
+      <div class="scr" id="scr">
+       <div class="s on" data-s="0">
+        <div class="clock">14:00</div><div class="date">3월 2일 화요일 · 맑음 · 소극장</div>
+        <div class="ntf">
+         <div><b>연기과 사무실</b>1학년 전원, 14:00 소극장 집합 바랍니다. 사유는 묻지 마시기 바랍니다.</div>
+         <div><b>담톡 · 연기과 27</b>도초현: 뒷줄 봐. 뒷줄이 심사위원이야.</div>
+         <div><b>담톡 · 은율</b>야 너 다음이지? 떨려? 나는 안 떨리는데</div>
+         <div><b>캠타 HOT</b>OT 때 운 1학년 있냐 ㅋㅋㅋ (댓글 23)</div>
+        </div>
+       </div>
+       <div class="s" data-s="1">
+        <div class="apps">
+         <div><i style="--c:#ffb703">담</i>담톡</div><div><i style="--c:#e63946">캠</i>캠타</div><div><i style="--c:#ff4d8d">모</i>모먼트</div><div><i style="--c:#4b35c9">공</i>학과 공지</div>
+         <div><i style="--c:#0fb3a0">달</i>캘린더</div><div><i style="--c:#6c757d">연</i>연락처</div><div><i style="--c:#ff7a1a">캐</i>캐스팅표</div><div><i style="--c:#5b3b8a">빛</i>달빛 알바</div>
+        </div>
+        <div class="feed" style="margin-top:14px">
+         <div><b>다가오는 일</b>3/4 (목) 08:00 1학년 집합 · 과방<small>사유: 인사를 대충 했다</small></div>
+         <div><b>지갑</b>₩ 184,000<small>달빛 알바 시급 11,000</small></div>
+        </div>
+       </div>
+       <div class="s" data-s="2">
+        <div class="feed">
+         <div><b>캠타 · 연기과 게시판</b>어제 숲에서 넷이서 뭐 했냐<small>익명 · 댓글 41 · 공감 88</small></div>
+         <div><b>익명1</b>못 본 척하자 우리</div>
+         <div><b>익명2</b>과대가 그러라고 했음</div>
+         <div><b>익명3</b>바니걸 사진 올려 주실 분</div>
+         <div style="background:#ffe39a"><b>LUNA AIR</b>「다음 글」을 누르면 폰이 새 글을 써요. 읽은 글은 본편이 기억해요.</div>
+        </div>
+       </div>
+       <div class="bar"><span>담톡</span><span>캠타</span><span>홈</span><span>달력</span></div>
+      </div>
+     </div>
+     <div class="dots" id="dots"><i class="on"></i><i></i><i></i></div>
+    </div>
+    <div>
+     <div class="sec paper pin pp" style="--r:.5deg;--i:1">
+      <h2><b>답변마다 따라오는 폰</b><small>상태창이 아니라 진짜 폰처럼</small></h2>
+      <p>잠금 화면을 위로 밀면 홈이 나와요. 시계는 본편의 시간대로 흐르고, 날짜가 되면 캘린더의 일이 실제로 일어나요. 첫 메시지에서는 폰이 설정 화면으로 떠요. 이름 · 성별 · 자리 · 사정 · 지갑을 고르고 「이야기 시작」을 누르면 그 답변부터 폰이 붙어요.</p>
+      <ol class="steps">
+       <li><b>본편이 폰을 움직여요.</b> 답변 끝의 태그 한 줄로 시각 · 장소 · 함께 있는 사람 · 새 알림 · 지갑이 바뀌어요.</li>
+       <li><b>버튼을 누르면 폰이 글을 써요.</b> 담톡 답장 · 캠타 글과 댓글 · 공지 · 소문은 루나톡의 LUNA AIR가 그 자리에서 만들어요. 턴을 쓰지 않아요.</li>
+       <li><b>읽은 건 본편이 기억해요.</b> 폰에서 읽은 답장과 글은 기억으로 올라가서, 다음 답변에서 사람들이 그 얘기를 꺼내요.</li>
+      </ol>
+     </div>
+     <div class="sec paper tape p pp" style="--r:-.6deg;--i:2;margin-top:22px">
+      <h2><b>앱</b></h2>
+      <div class="applist">
+       <div class="app" style="--j:0"><i style="--c:#ffb703">담</i><div><b>담톡</b>과 단톡 「연기과 27」 · 「27 1학년」 · 1:1 톡. 답장은 그 사람 말투로.</div></div>
+       <div class="app" style="--j:1"><i style="--c:#e63946">캠</i><div><b>캠타</b>익명 커뮤니티. HOT 글 · 댓글 · 검색. 당신도 글을 올릴 수 있어요.</div></div>
+       <div class="app" style="--j:2"><i style="--c:#ff4d8d">모</i><div><b>모먼트</b>사진 SNS. 사람마다 고정 아이디 — @do_chohyun · @eunyul_ing …</div></div>
+       <div class="app" style="--j:3"><i style="--c:#4b35c9">공</i><div><b>학과 공지</b>집합 · 성적 · 수강 정정. 하윤 조교의 「~바랍니다」체.</div></div>
+       <div class="app" style="--j:4"><i style="--c:#0fb3a0">달</i><div><b>캘린더</b>한 해 일정 + 당신이 쌓는 개인 일정(외부 공연 · 알바 · 약속).</div></div>
+       <div class="app" style="--j:5"><i style="--c:#ff7a1a">캐</i><div><b>캐스팅표</b>조 편성 뒤 열려요. 이름 · 배역 · 스태프 역할 세 칸. 당신이 연출이면 당신이 채워요.</div></div>
+       <div class="app" style="--j:6"><i style="--c:#5b3b8a">빛</i><div><b>달빛 알바</b>대학로 소극장 알바 · 시급 · 지갑. 돈이 모자라면 생기는 일이 있어요.</div></div>
+       <div class="app" style="--j:7"><i style="--c:#6c757d">연</i><div><b>연락처</b>열다섯 사람의 자리 · 학년 · 아이디. 모르는 사람은 아직 비어 있어요.</div></div>
+       <div class="app" style="--j:8"><i style="--c:#8d6e63">기</i><div><b>기타</b>시간표 · 학식 · 소문 폴더. 잡담은 기억에 안 올라가요.</div></div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section>
+
+  <!-- ───── 장면 ───── -->
+  <section class="panel" id="p-shots" role="tabpanel">
+   <div class="sec paper pin y pp" style="--r:.4deg;--i:0">
+    <h2><b>장면들</b><small>그림 미리 보기 · 누르면 크게</small></h2>
+    <p>인물마다 사복 · 연습복 · 무대 · 격식 · 실내복 다섯 벌, 표정 열아홉 가지와 연기 표정 열 가지, 상황 그림이 있어요. 공개 뒤 채워져요.</p>
+    <div class="shots" id="shotgrid"></div>
+   </div>
+  </section>
+
+  <!-- ───── 시작하기 ───── -->
+  <section class="panel" id="p-start" role="tabpanel">
+   <div class="g start-g">
+    <div>
+     <div class="sec paper pin pp" style="--r:-.5deg;--i:0">
+      <h2><b>시작하기</b><small>루나톡 · 성인 작품</small></h2>
+      <ol class="steps">
+       <li><b>루나톡에서 작품을 열어요.</b> 시작 상황은 「신입생」과 「커스텀」 둘이에요.</li>
+       <li><b>첫 화면의 폰에서 이름 · 성별 · 자리를 골라요.</b> 「이야기 시작」을 누르면 OT가 시작돼요.</li>
+       <li><b>답변 아래 폰을 열어 보세요.</b> 담톡에 답장하고, 캠타를 읽고, 달력을 확인해요. 읽은 건 본편이 기억해요.</li>
+      </ol>
+      <div class="btns"><a class="btn pink" href="#" data-luna>루나톡에서 시작하기 →</a><button class="btn o" data-go="seat">자리 먼저 보기</button></div>
+      <p style="margin-top:14px;font-size:13px;color:var(--mute)">등장인물 · 학교 · 극장은 모두 창작이고, 등장인물은 모두 20세 이상 성인이에요. 이 작품은 루나톡에서만 해요.</p>
+     </div>
+    </div>
+    <div>
+     <div class="sec paper tape pp" style="--r:.6deg;--i:1">
+      <h2><b>업데이트 노트</b></h2>
+      <ul class="updates">
+       <li><b>공개 전</b><span>캐스팅 보드 홈페이지 열림. 그림 · 루나톡 주소는 공개와 함께 채워져요.</span></li>
+      </ul>
+     </div>
+     <div class="logo pp" style="--i:2"><img src="img/logo.webp" alt="캠퍼스물 로고"></div>
+    </div>
+   </div>
+  </section>
+ </main>
+</div>
+
+<footer class="foot">
+ <div>© 라밍 · <a href="https://ramingpresent.com/">ramingpresent.com</a> · 루나톡 전용 작품</div>
+ <div class="visits" data-site="zoo"></div>
+</footer>
+
+<!-- 인물 카드 -->
+<div class="dimmer" id="dimmer"></div>
+<div class="doss" id="doss" role="dialog" aria-modal="true" aria-label="인물 카드">
+ <div class="card3d" id="card3d">
+  <div class="side front" id="dfront"></div>
+  <div class="side back" id="dback"></div>
+ </div>
+ <button class="dclose" id="dclose" aria-label="닫기">×</button>
+ <div class="dnav"><button id="dprev">← 이전</button><button id="dflip">뒤집기</button><button id="dnext">다음 →</button></div>
+</div>
+<!-- 라이트박스 -->
+<div class="lb" id="lb"><figure><div class="ph" id="lbph"></div><figcaption id="lbcap"></figcaption></figure></div>
+
+<script>
+(function(){
+'use strict';
+/* ───────── 설정 ───────── */
+var LUNA_URL = '';   // 공개 뒤 작품 주소를 넣어요. 비어 있으면 「공개 준비 중」 안내.
+var RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+var $ = function(s,el){return (el||document).querySelector(s);};
+var $$ = function(s,el){return Array.prototype.slice.call((el||document).querySelectorAll(s));};
+
+/* ───────── 사람들 (공개해도 되는 것만: 자리 · 첫인상 · 별명 · 말투 한 줄 · 아이디) ───────── */
+var PEOPLE = [
+ {c:'chohyun', n:'도초현', r:'3학년 과대', a:'23', g:'3', nick:'큰누나', c1:'#3b2a4a', c2:'#8f7aa8',
+  line:'학교에서 제일 예쁜 선배. 공석에선 「~해 둬」로 정리하고, 사석에선 술값 먼저 긁고 「앉아, 내가 쏜다」 하는 여장부. 출발은 진짜 친구예요.',
+  q:'야, 다들 앉아. 오늘 내가 쏜다. 1학년, 전 더 시켜.', tags:['긴 검은 생머리','단정한 셔츠','과대','술자리의 중심'], sns:'@do_chohyun', first:'OT 소극장 앞줄 끝, 명단에 줄을 긋고 있어요.'},
+ {c:'eunyul', n:'이은율', r:'1학년 · 재수', a:'21', g:'1', nick:'4차원', c1:'#9ad0ff', c2:'#d7ecff',
+  line:'첫 대면에 사이즈를 묻는 동기. 아양은 포장이고 내용은 전부 직구예요. 돌려 말하는 법을 몰라요. 목적이 없어서 더 종잡을 수 없어요.',
+  q:'떡볶이 사 줘. 대신 독백 봐 줄게. 아 그리고 너 전 여친 사진 좀 보여 줘, 나보다 예뻐?', tags:['갈색 단발','큰 눈','파스텔 가디건','늘 뭔가 들고 있음'], sns:'@eunyul_ing', first:'OT 옆자리. 팔꿈치부터 들어와요.'},
+ {c:'haewon', n:'신해원', r:'1학년 · 삼수', a:'22', g:'1', nick:'아싸', c1:'#444a52', c2:'#9aa3ad',
+  line:'아싸인데 과에서 연기 1등. 자리마다 딴사람이에요 — 공석에선 할 말만 짧게, 맞는 주제가 나오면 눈을 밝히고 조잘조잘. 둘이 있으면 또 다르대요.',
+  q:'…네. 체호프요. 이유는 없어요.', tags:['검은 단발','회색 후드','짧은 손톱','체호프'], sns:'@haewon___ (소개 빈칸)', first:'OT 반대쪽 옆자리. 한 번도 이쪽을 안 봐요.'},
+ {c:'garam', n:'김가람', r:'1학년 · 현역', a:'20', g:'1', nick:'증인', c1:'#e8eef5', c2:'#b8c7d9',
+  line:'유일하게 멀쩡한 동기. 공석에선 정중하게 핵심을 찌르고(「그게… 정상입니까?」), 사석에선 「아니야~ 어떻게든 되겠지~」. 외부 공연을 뛰어서 학교엔 6~70%만 나와요.',
+  q:'그새 또 뭔 일 있었어?', tags:['흰 포니테일','학과 점퍼','학점인정제','모든 사건의 관객'], sns:'@kim.garam', first:'OT 뒷줄 가운데, 손을 들고 질문해요.'},
+ {c:'dain', n:'정다인', r:'2학년', a:'22', g:'2', nick:'순정녀', c1:'#cdb8ff', c2:'#efe6ff',
+  line:'과의 순정녀. 흰 블라우스, 선배 말엔 「네네」, 부정어를 안 쓰고 「ㅎㅎ」를 붙여요. 연애 경험은 없다고 해요.',
+  q:'네네, 제가 정리할게요 ㅎㅎ 선배님은 앉아 계세요.', tags:['라벤더 긴 머리 반묶음','흰 블라우스','ㅎㅎ','공손'], sns:'@dain.j', first:'과방 정리 담당. 늘 먼저 와 있어요.'},
+ {c:'sora', n:'박소라', r:'2학년', a:'21', g:'2', nick:'노력파', c1:'#d9a07a', c2:'#f3d6c2',
+  line:'실기 점수가 늘 A예요. 이유를 과 전체가 짐작하지만 아무도 말하지 않아요. 본인은 「난 노력파」라고 진심으로 믿어요.',
+  q:'저 진짜 열심히 했거든요. 밤새 대본 봤어요. 그래서 A인 거예요.', tags:['갈색 웨이브','니트','말줄임','사과가 잦음'], sns:'@sora.pk', first:'기초연기 수업. 느리게 들어와 작게 사과해요.'},
+ {c:'nayun', n:'고나윤', r:'2학년', a:'22', g:'2', nick:'여우', c1:'#b5542a', c2:'#e8a37a',
+  line:'배역이 떨어질 때마다 그 조의 연출을 꼬셔 주역을 채가요. 「캐스팅은 연기의 연장」. 연기는 중간, 영업은 과 1등.',
+  q:'연출님~ 오늘 블로킹 진짜 좋았어요. 근데 그 역 저한테 더 맞지 않아요?', tags:['구릿빛 웨이브','진한 립','향수','콧소리 반말'], sns:'@nayun.go', first:'캐스팅 주간. 당신이 연출이면 당신에게 와요.'},
+ {c:'haeseul', n:'차해슬', r:'3학년', a:'24', g:'3', nick:'공작', c1:'#e9c46a', c2:'#fff1b8',
+  line:'밤에 일하고 낮에 외제차로 등교해요. 숨기기는커녕 자랑하는데, 반항이 아니라 뭐가 문제인지 진짜로 몰라요. 악의도 자각도 없어서 아무도 못 미워해요.',
+  q:'주점 매출 목표? 음… 삼백! 아 삼천인가? 암튼 많이! 내가 바니걸 입을게, 귀엽잖아앙.', tags:['금발 긴 웨이브','은은한 부티','빨간 손톱','외제차 키'], sns:'@haeseul_cha', first:'주차장. 차에서 내리며 「자기야~」.'},
+ {c:'gaon', n:'임가온', r:'자퇴 · 전설', a:'23', g:'out', nick:'전설', c1:'#7aa6c2', c2:'#c9dde9',
+  line:'작년에 자퇴했어요. 과에 없는데 과에서 제일 많이 언급되는 사람. 가끔 외제차로 과 앞에 나타나요. 과거 얘기는 피하고 돈 얘기를 농담처럼 해요.',
+  q:'학교는 여전하네. 간판만 바뀌었고.', tags:['애시블루 숏컷','가죽 재킷','손목 타투','외제차'], sns:'@gaon.offline', first:'여름 어느 날 과 앞. 캠타 목격담이 먼저 떠요.'},
+ {c:'dajeong', n:'길다정', r:'4학년 전체 과대표', a:'25', g:'3', nick:'도베르만', c1:'#1f1f24', c2:'#5a5a66',
+  line:'똥군기의 집행자. 이름과 정반대예요. 명령문과 번호 매김으로 말하고 「이상.」으로 끝내며 웃지 않아요. 제작실습에서 가장 자주 연출을 맡아요.',
+  q:'1학년. 첫째, 인사. 둘째, 청소. 셋째, 연기는 진심으로. 이상.', tags:['검은 포니테일','올블랙','클립보드','졸업 공연 연출'], sns:'@gil.dajeong', first:'OT 무대 옆. 클립보드를 들고 서 있어요.'},
+ {c:'seoa', n:'장서아', r:'모델과 2학년 · 전 애인', a:'22', g:'out', nick:'전 여친', c1:'#8c8c94', c2:'#d8d8de',
+  line:'당신의 전 애인. 헤어진 지 석 달. 제작실습 공연에 모델로 섭외돼 다시 나타나요. 남에겐 사근사근한 존댓말, 당신에게만 옛날식 「야」.',
+  q:'석 달 됐다고. 그쯤이면 안부 물어도 되는 거라고, 야.', tags:['애시 그레이 픽시컷','177','베이지 트렌치','~라고'], sns:'@seoa.jang', first:'5월 말, 조 단톡에 「모델 섭외 확정」.'},
+ {c:'hayun', n:'하윤', r:'학과 조교', a:'26', g:'staff', nick:'사무실', c1:'#2f3e6b', c2:'#8ea0cc',
+  line:'학과 사무실 조교. 집합 · 성적 · 공지가 전부 이 사람 손을 거쳐요. 그래서 과의 모든 일을 가장 먼저 알아요. 말이 없고 표정이 없어요.',
+  q:'1학년 전원, 내일 8시 과방 집합 바랍니다. 사유는 묻지 마시기 바랍니다.', tags:['남색 머리 질끈','반무테 안경','회색 니트','늘 커피'], sns:'계정 없음', first:'첫 공지. 폰 「학과 공지」에 가장 먼저 떠요.'},
+ {c:'eunchae', n:'송은채', r:'조교수 · 기초연기', a:'34', g:'staff', nick:'개인 지도', c1:'#7fd1c1', c2:'#d5f3ec',
+  line:'젊고 예쁘고 실력 있어요. 눈웃음 → 자주 챙김 → 「연구실로 와요」. 과거에 한 남학생이 낚였다는 소문이 있어요. 지금 과의 유일한 남학생은 당신.',
+  q:'거기, 호흡이 좋아졌어요. 수업 끝나고 잠깐 볼까요?', tags:['민트 웨이브','검은 블라우스','구두 소리','기초연기'], sns:'@song.ec (비공개)', first:'첫 기초연기 수업. 이름을 먼저 외워 와요.'},
+ {c:'hakrae', n:'백학래', r:'교수 · 학과장', a:'58', g:'staff', nick:'학과장', c1:'#8d8d8d', c2:'#c9c9c9',
+  line:'제작실습 지도 교수. 느릿한 하게체로 훈화를 길게 돌다가 핵심은 흘려요. 과 전체가 아는 그 일의 한가운데에 있는데, 아무도 말하지 않아요.',
+  q:'연극은 말일세, 자네들, 삶이야. 삶. …그러니 성적은 다음 주에 나가네.', tags:['뿔테','조끼','커피믹스','하게체'], sns:'계정 없음', first:'제작실습 첫 리딩. 늦게 와서 길게 말해요.'},
+ {c:'sohee', n:'문소희', r:'달빛 소극장 사장', a:'31', g:'out', nick:'마망', c1:'#4f6b3a', c2:'#a7c08f',
+  line:'대학로 소극장 「달빛」을 혼자 굴리는 젊은 사장. 다 받아 주고 다 먹이고 다 재워요. 거절을 안 해서 더 위험해요. 대관료가 모자란 학생은 어떻게 된다더라, 하는 풍문이 있어요.',
+  q:'대관료? 그런 건 나중에 생각하자. 일단 밥부터 먹자, 얼굴이 반쪽이구나.', tags:['캐러멜 긴 머리 느슨하게','헐렁한 니트','큰 체구','알바처'], sns:'@moonlight.theater', first:'3월 말 캠타 알바 공고. 가 보면 밥부터 줘요.'}
+];
+
+/* ───────── 자리 8 ───────── */
+var SEATS = [
+ {n:'현역', s:'1학년 · 20', st:'신입생', b:'스무 살. 과에서 제일 어려요. 재수 · 삼수 동기가 선배처럼 굴어도 학년은 같아요. OT 소극장에서 시작.'},
+ {n:'재수', s:'1학년 · 21', st:'신입생', b:'한 해 돌아왔어요. 같은 학번에 스무 살 현역이 있고, 2학년에 동갑이 있어요. 서열은 학년이라 그 동갑에게 「선배님」.'},
+ {n:'삼수', s:'1학년 · 22', st:'신입생', b:'3학년 과대와 한 살 차이. 그래도 1학년이에요. 입시 연기 재현 무대가 세 번째 입시 같아요.'},
+ {n:'편입 3학년', s:'3학년 · 23', st:'커스텀', b:'다른 학교에서 왔어요. 3학년인데 과 사정을 몰라요. 동기 단톡 「편입 동기」가 따로 생기고, 과대가 당신을 챙겨요.'},
+ {n:'학점인정제 2학년', s:'2학년 · 22', st:'커스텀', b:'외부 공연을 뛰어서 학교엔 60~70%만 나와요. 김가람과 같은 자리. 「그새 또 뭔 일 있었어?」가 당신 대사가 돼요.'},
+ {n:'복학 2학년', s:'2학년 · 23', st:'커스텀', b:'남성이면 전역 복학, 여성이면 휴학 복학. 알던 동기는 3학년이 됐고, 지금 2학년은 모르는 얼굴들이에요.'},
+ {n:'학과 조교', s:'대학원 · 26', st:'커스텀', b:'하윤과 같은 사무실. 공지를 당신이 올려요. 집합 사유도 당신이 적어요. 과의 모든 일을 가장 먼저 알게 돼요.'},
+ {n:'직접 적기', s:'당신이 정함', st:'신입생 · 커스텀', b:'타과생 · 외부 배우 · 극장 알바 · 교환학생… 자리와 사정을 적으면 폰과 사람들이 거기에 맞춰요.'}
+];
+
+/* ───────── 한 해 (공개 일정만) ───────── */
+var MONTHS = [
+ {m:'2027.03', t:'3월', s:'s1', tag:'개강 · OT', ev:[['02 (화) 14:00','연기과 OT · 소극장 입시 연기 재현 → 주막 뒤풀이',1],['04 (목) 08:00','1학년 첫 집합 · 과방'],['08 (월)','수업 시작'],['09 (화)','제작실습 조 편성 게시'],['12 (금)','연출 지원 마감'],['15 (월)','첫 리딩 · 연출 발표'],['17~19','캐스팅 주간 → 캐스팅표',1],['26 (금)','달빛 소극장 알바 모집']]},
+ {m:'2027.04', t:'4월', s:'s1', tag:'MT', ev:[['01 (목)','소극장 대관 추첨 (6월 공연)'],['09 (금)~10','1학년 MT · 가평 펜션 1박',1],['19~23','중간 실기 · 독백 발표']]},
+ {m:'2027.05', t:'5월', s:'s1', tag:'축제', ev:[['05 (수)','어린이날 휴강'],['12 (수) 19:00','대동제 주점 기획 회의'],['19~21','대동제 · 연기과 주점 (전 · 막걸리)',1],['24 (월)','공연 모델 섭외 확정'],['31~6.3','셋업 · 리허설 주간 · 소극장 밤샘']]},
+ {m:'2027.06', t:'6월', s:'s1', tag:'공연', ev:[['04 (금) · 05 (토)','1학기 제작실습 공연 → 쫑파티',1],['14~18','기말 실기'],['21 (월)','종강'],['25 (금)','종강 총회 · 뒤풀이'],['28 (월)','성적 공시']]},
+ {m:'2027.07', t:'7월', s:'s2', tag:'여름방학', ev:[['05 (월)~','달빛 여름 공연 시즌 · 알바 성수기'],['30 (금)','과 여름 모임 (주막)',1]]},
+ {m:'2027.08', t:'8월', s:'s2', tag:'여름방학', ev:[['16~20','2학기 수강신청'],['27 (금)','2학기 제작실습 사전 모임']]},
+ {m:'2027.09', t:'9월', s:'s3', tag:'2학기', ev:[['01 (수)','2학기 개강',1],['06 (월)','조 편성 게시'],['13 (월)','리딩'],['14~16','추석 연휴'],['17 (금)','2학기 캐스팅표']]},
+ {m:'2027.10', t:'10월', s:'s3', tag:'가을 축제', ev:[['04~08','중간 실기'],['14~15','가을 축제 · 15일 연기과 쇼케이스 (주점은 금지)',1],['18 (월)~','졸업 공연 연습 시작'],['22 (금)','소극장 대관 추첨']]},
+ {m:'2027.11', t:'11월', s:'s3', tag:'공연', ev:[['22~25','셋업 · 리허설 주간'],['26 (금) · 27 (토)','2학기 제작실습 공연 → 쫑파티',1]]},
+ {m:'2027.12', t:'12월', s:'s3', tag:'종강', ev:[['06~17','기말 실기'],['20 (월)','종강'],['24 (금) 20:00','과 송년회 (주막)',1]]},
+ {m:'2028.01', t:'1월', s:'s4', tag:'겨울방학', ev:[['10 (월)~','졸업 공연 연습 막바지'],['24~28','졸업 공연 셋업']]},
+ {m:'2028.02', t:'2월', s:'s4', tag:'졸업', ev:[['04 (금) · 05 (토)','졸업 공연 · 교내 소극장',1],['11 (금)','새 OT 준비 모임 (이제 당신이 선배)'],['18 (금) 11:00','학위수여식 · 송별 뒤풀이',1]]}
+];
+
+/* ───────── 장면 자리 (그림은 공개 뒤) ───────── */
+var SHOTS = [
+ {t:'OT · 소극장',c1:'#3b2a4a',c2:'#8f7aa8'},{t:'주막 뒤풀이',c1:'#b5542a',c2:'#e8a37a'},{t:'첫 집합 · 과방',c1:'#1f1f24',c2:'#5a5a66'},{t:'캐스팅 주간',c1:'#e9c46a',c2:'#fff1b8'},
+ {t:'MT · 가평',c1:'#4f6b3a',c2:'#a7c08f'},{t:'대동제 주점',c1:'#e63946',c2:'#ffb3c6'},{t:'셋업 · 사다리',c1:'#2f3e6b',c2:'#8ea0cc'},{t:'공연 · 커튼콜',c1:'#7b5cff',c2:'#d5c8ff'}
+];
+
+/* ───────── 제목 글자 쪼개기 (단어마다 등장) ───────── */
+(function(){
+ var t=$('#title'), i=0, out=[];
+ t.childNodes.forEach(function(nd){
+  if(nd.nodeType===3){ nd.textContent.split(/(\s+)/).forEach(function(w){ if(!w)return; if(/^\s+$/.test(w)){out.push(' ');return;} out.push('<span class="w" style="--i:'+(i++)+'">'+w+'</span>'); }); }
+  else { out.push('<span class="w '+nd.className+'" style="--i:'+(i++)+'">'+nd.textContent+'</span>'); }
+ });
+ t.innerHTML=out.join('');
+})();
+
+/* ───────── 얼굴 폴라로이드 ───────── */
+var facesEl=$('#faces');
+PEOPLE.forEach(function(p,k){
+ var b=document.createElement('button'); b.className='face'; b.type='button'; b.dataset.k=k; b.dataset.g=p.g; b.style.setProperty('--c1',p.c1); b.style.setProperty('--c2',p.c2); b.style.setProperty('--j',k);
+ b.innerHTML='<span class="ph"><img src="img/face/'+p.c+'.webp" alt="" loading="lazy" onerror="this.remove()"><span class="fb">'+p.n[0]+'</span></span><span class="nm">'+p.n+'</span><span class="sb">'+p.r+'</span>'+(p.nick?'<span class="nk">'+p.nick+'</span>':'');
+ b.setAttribute('aria-label',p.n+' · '+p.r+' 카드 열기');
+ facesEl.appendChild(b);
+});
+facesEl.addEventListener('click',function(e){var b=e.target.closest('.face'); if(b) openDoss(+b.dataset.k,b);});
+$('#filters').addEventListener('click',function(e){
+ var f=e.target.closest('.fil'); if(!f)return;
+ $$('.fil').forEach(function(x){x.setAttribute('aria-pressed',x===f?'true':'false');});
+ var v=f.dataset.f, j=0;
+ $$('.face').forEach(function(x){ var show=(v==='all'||x.dataset.g===v); x.classList.toggle('hide',!show); if(show){ x.style.setProperty('--j',j++); } });
+ if(!RM){ facesEl.classList.remove('refl'); void facesEl.offsetWidth; facesEl.classList.add('refl'); }
+});
+
+/* ───────── 학생증 ───────── */
+var idsEl=$('#ids');
+SEATS.forEach(function(s,k){
+ var d=document.createElement('div'); d.className='id'; d.tabIndex=0; d.setAttribute('role','button'); d.setAttribute('aria-label',s.n+' 학생증 뒤집기'); d.style.setProperty('--j',k);
+ d.innerHTML='<div class="f"><div class="u">HANGYEOL ARTS UNIV.<br>STUDENT ID</div><div class="pic">'+s.n[0]+'</div><div class="stamp">'+s.st+'</div><div class="n">'+s.n+'<small>'+s.s+'</small></div></div><div class="b"><b>'+s.n+'</b>'+s.b+'<div class="t">시작 상황: '+s.st+'</div></div>';
+ var tog=function(){d.classList.toggle('flip');};
+ d.addEventListener('click',tog); d.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();}});
+ idsEl.appendChild(d);
+});
+
+/* ───────── 달력 줄자 ───────── */
+var monthsEl=$('#months');
+MONTHS.forEach(function(m){
+ var d=document.createElement('div'); d.className='mon '+m.s;
+ var evs=m.ev.map(function(e){return '<div class="ev'+(e[2]?' big':'')+'"><b>'+e[0]+'</b>'+e[1]+'</div>';}).join('');
+ d.innerHTML='<div class="tapebar">'+m.t+'<small>'+m.m+' · '+m.tag+'</small></div><div class="evs">'+evs+'</div>';
+ monthsEl.appendChild(d);
+});
+var strip=$('#strip');
+(function(){ // 끌어서 스크롤 + 세로 휠 → 가로
+ var down=false,sx=0,sl=0;
+ strip.addEventListener('pointerdown',function(e){down=true;sx=e.clientX;sl=strip.scrollLeft;strip.classList.add('drag');});
+ window.addEventListener('pointermove',function(e){if(!down)return;strip.scrollLeft=sl-(e.clientX-sx);});
+ window.addEventListener('pointerup',function(){down=false;strip.classList.remove('drag');});
+ strip.addEventListener('wheel',function(e){ if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){ strip.scrollLeft+=e.deltaY; e.preventDefault(); } },{passive:false});
+})();
+var evIO=new IntersectionObserver(function(es){es.forEach(function(x){ if(x.isIntersecting){ var evs=$$('.ev',x.target); evs.forEach(function(ev,i){ setTimeout(function(){ev.classList.add('in');}, RM?0:i*90); }); evIO.unobserve(x.target);} });},{root:strip,threshold:.2});
+$$('.mon').forEach(function(m){evIO.observe(m);});
+
+/* ───────── 장면 ───────── */
+var shotsEl=$('#shotgrid');   // id가 탭 이름(#shots)과 겹치면 브라우저가 그리로 스크롤해 버려요
+SHOTS.forEach(function(s,k){
+ var b=document.createElement('button'); b.className='shot'; b.type='button'; b.style.setProperty('--c1',s.c1); b.style.setProperty('--c2',s.c2); b.style.setProperty('--j',k);
+ b.innerHTML='<img src="img/shot/'+(k+1)+'.webp" alt="" loading="lazy" onerror="this.remove()"><span class="fb">'+s.t+'</span>';
+ b.setAttribute('aria-label',s.t+' 크게 보기');
+ b.addEventListener('click',function(){openLb(k,b);});
+ shotsEl.appendChild(b);
+});
+var lb=$('#lb');
+function openLb(k,src){
+ var s=SHOTS[k], ph=$('#lbph'); ph.style.setProperty('--c1',s.c1); ph.style.setProperty('--c2',s.c2);
+ var img=src.querySelector('img'); ph.innerHTML=img?'<img src="'+img.src+'" alt="">':'';
+ $('#lbcap').textContent=s.t; lb.classList.add('on');
+ if(!RM){ var fig=$('figure',lb), r=src.getBoundingClientRect(); requestAnimationFrame(function(){ var R=fig.getBoundingClientRect(); var dx=r.left+r.width/2-(R.left+R.width/2), dy=r.top+r.height/2-(R.top+R.height/2), sc=r.width/R.width;
+  fig.animate([{transform:'translate('+dx+'px,'+dy+'px) scale('+sc+') rotate(0deg)',opacity:.6},{transform:'rotate(-1.5deg)',opacity:1}],{duration:420,easing:'cubic-bezier(.34,1.56,.64,1)'}); }); }
+}
+lb.addEventListener('click',function(){lb.classList.remove('on');});
+
+/* ───────── 탭 전환: 종이가 떨어지고 새 종이가 꽂혀요 ───────── */
+var cur=null, busy=false;
+function show(name,skipAnim){
+ if(busy||name===cur)return; var next=$('#p-'+name); if(!next)return;
+ $$('.tab').forEach(function(t){t.setAttribute('aria-selected',t.dataset.tab===name?'true':'false');});
+ var prev=cur?$('#p-'+cur):null; cur=name;
+ if(location.hash!=='#'+name) history.replaceState(null,'','#'+name);
+ var go=function(){
+  if(prev){prev.classList.remove('on','leave');}
+  next.classList.add('on'); if(!RM&&!skipAnim){ next.classList.remove('enter'); void next.offsetWidth; next.classList.add('enter'); setTimeout(function(){next.classList.remove('enter');},2000); }
+  busy=false; if(name==='phone') startPhone(); if(name==='year') setTimeout(function(){$$('.mon').forEach(function(m){evIO.observe(m);});},50);
+ };
+ if(prev&&!RM&&!skipAnim){ busy=true; prev.classList.add('leave'); var n=$$('.pp',prev).length; setTimeout(go, 380+Math.min(n,6)*45); } else go();
+}
+$$('.tab').forEach(function(t){t.addEventListener('click',function(){show(t.dataset.tab); window.scrollTo({top:Math.min(window.scrollY,$('#stage').offsetTop-70),behavior:'smooth'});});});
+$$('[data-go]').forEach(function(b){b.addEventListener('click',function(){show(b.dataset.go); $('#stage').scrollIntoView({behavior:'smooth',block:'start'});});});
+var ORDER=['intro','cast','seat','year','phone','shots','start'];
+document.addEventListener('keydown',function(e){
+ if(doss.classList.contains('on')){ if(e.key==='Escape')closeDoss(); if(e.key==='ArrowRight')step(1); if(e.key==='ArrowLeft')step(-1); return; }
+ if(lb.classList.contains('on')&&e.key==='Escape'){lb.classList.remove('on');return;}
+ if(e.target.closest('input,textarea'))return;
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){ var i=ORDER.indexOf(cur); if(i<0)return; var j=(i+(e.key==='ArrowRight'?1:-1)+ORDER.length)%ORDER.length; show(ORDER[j]); }
+});
+(function(){ // 폰에서 좌우 스와이프로 탭 넘기기
+ var x0=null,y0=null, st=$('#stage');
+ st.addEventListener('touchstart',function(e){ if(e.target.closest('.strip'))return; x0=e.touches[0].clientX;y0=e.touches[0].clientY; },{passive:true});
+ st.addEventListener('touchend',function(e){ if(x0===null)return; var dx=e.changedTouches[0].clientX-x0, dy=e.changedTouches[0].clientY-y0; x0=null; if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.5){ var i=ORDER.indexOf(cur); show(ORDER[(i+(dx<0?1:-1)+ORDER.length)%ORDER.length]); } },{passive:true});
+})();
+
+/* ───────── 인물 카드: 폴라로이드가 자리에서 날아와 뒤집혀요 ───────── */
+var doss=$('#doss'), dimmer=$('#dimmer'), card3d=$('#card3d'), curK=-1, srcEl=null;
+function fill(p){
+ var img='img/face/'+p.c+'.webp';
+ $('#dfront').innerHTML='<div class="ph" style="--c1:'+p.c1+';--c2:'+p.c2+'"><div class="fb">'+p.n[0]+'</div><img src="'+img+'" alt="" onerror="this.remove()"></div><div class="cap">'+p.n+' · '+p.r+'</div>';
+ $('#dback').innerHTML='<div><div class="mini" style="--c1:'+p.c1+';--c2:'+p.c2+'"><div class="fb">'+p.n[0]+'</div><img src="'+img+'" alt="" onerror="this.remove()"></div><div class="meta">'+p.r+' · '+p.a+'세<br>모먼트 '+p.sns+'</div></div>'
+  +'<div><h3>'+p.n+'<small>'+p.r+'</small></h3><div class="line">'+p.line+'</div><div class="quote">「'+p.q+'」<small>말투 한 줄</small></div><div class="tags">'+p.tags.map(function(t){return '<span>'+t+'</span>';}).join('')+'</div><div class="kv"><b>처음 만나는 자리</b><span>'+p.first+'</span></div></div>'
+  +(p.nick?'<div class="stamp">'+p.nick+'</div>':'');
+}
+function openDoss(k,src){
+ curK=k; srcEl=src||$$('.face')[k]; fill(PEOPLE[k]);
+ doss.classList.add('on'); dimmer.classList.add('on'); doss.classList.remove('flip'); document.body.style.overflow='hidden';
+ if(!RM&&srcEl){ var r=srcEl.getBoundingClientRect(), R=doss.getBoundingClientRect();
+  var dx=r.left+r.width/2-(R.left+R.width/2), dy=r.top+r.height/2-(R.top+R.height/2), sc=r.width/R.width;
+  card3d.style.transition='none';
+  var an=card3d.animate([{transform:'translate('+dx+'px,'+dy+'px) scale('+sc+') rotate(-3deg)'},{transform:'translate(0,0) scale(1) rotate(0)'}],{duration:480,easing:'cubic-bezier(.34,1.56,.64,1)'});
+  an.onfinish=function(){ an.cancel(); card3d.style.transition=''; void card3d.offsetWidth; doss.classList.add('flip'); };
+ } else { setTimeout(function(){doss.classList.add('flip');},RM?0:120); }
+ $('#dclose').focus();
+}
+function closeDoss(){
+ doss.classList.remove('flip');
+ var done=function(){ doss.classList.remove('on'); dimmer.classList.remove('on'); document.body.style.overflow=''; if(srcEl) srcEl.focus(); };
+ if(!RM&&srcEl){ setTimeout(function(){ var r=srcEl.getBoundingClientRect(), R=doss.getBoundingClientRect(); var dx=r.left+r.width/2-(R.left+R.width/2), dy=r.top+r.height/2-(R.top+R.height/2), sc=r.width/R.width;
+  card3d.style.transition='none'; card3d.animate([{transform:'none',opacity:1},{transform:'translate('+dx+'px,'+dy+'px) scale('+sc+') rotate(-3deg)',opacity:.3}],{duration:380,easing:'cubic-bezier(.5,0,.75,0)'}).onfinish=function(){card3d.style.transition='';done();}; },420); }
+ else done();
+}
+function step(d){
+ var vis=$$('.face').filter(function(x){return !x.classList.contains('hide');}); var ks=vis.map(function(x){return +x.dataset.k;}); var i=ks.indexOf(curK); if(i<0)i=0;
+ var nk=ks[(i+d+ks.length)%ks.length];
+ if(RM){ curK=nk; srcEl=vis[ks.indexOf(nk)]; fill(PEOPLE[nk]); return; }
+ doss.classList.remove('flip');
+ card3d.animate([{transform:'none',opacity:1},{transform:'translateX('+(d>0?-70:70)+'px) rotate('+(d>0?-6:6)+'deg)',opacity:0}],{duration:260,easing:'ease-in'}).onfinish=function(){
+  curK=nk; srcEl=vis[ks.indexOf(nk)]; fill(PEOPLE[nk]);
+  card3d.animate([{transform:'translateX('+(d>0?70:-70)+'px) rotate('+(d>0?6:-6)+'deg)',opacity:0},{transform:'none',opacity:1}],{duration:380,easing:'cubic-bezier(.34,1.56,.64,1)'}).onfinish=function(){doss.classList.add('flip');};
+ };
+}
+$('#dclose').addEventListener('click',closeDoss); dimmer.addEventListener('click',closeDoss);
+$('#dprev').addEventListener('click',function(){step(-1);}); $('#dnext').addEventListener('click',function(){step(1);});
+$('#dflip').addEventListener('click',function(){doss.classList.toggle('flip');});
+card3d.addEventListener('click',function(e){ if(!e.target.closest('a')) doss.classList.toggle('flip'); });
+
+/* ───────── 폰 화면 순환 ───────── */
+var phT=null, phI=0;
+function startPhone(){
+ if(phT||RM)return;
+ var ss=$$('.s',$('#scr')), ds=$$('#dots i');
+ phT=setInterval(function(){ phI=(phI+1)%ss.length; ss.forEach(function(s,i){s.classList.toggle('on',i===phI);}); ds.forEach(function(d,i){d.classList.toggle('on',i===phI);});
+  if(phI===0){ var n=$('.ntf',ss[0]); var h=n.innerHTML; n.innerHTML=h; } }, 3800);
+}
+$('#dots').addEventListener('click',function(e){ var i=$$('#dots i').indexOf(e.target); if(i<0)return; phI=i; $$('.s',$('#scr')).forEach(function(s,k){s.classList.toggle('on',k===i);}); $$('#dots i').forEach(function(d,k){d.classList.toggle('on',k===i);}); });
+
+/* ───────── 루나톡 단추 ───────── */
+$$('[data-luna]').forEach(function(a){ if(LUNA_URL){a.href=LUNA_URL;a.target='_blank';a.rel='noopener';} else { a.addEventListener('click',function(e){e.preventDefault(); a.textContent='공개 준비 중이에요 ✎'; setTimeout(function(){a.textContent='루나톡에서 시작하기 →';},1800);}); } });
+
+/* ───────── 코르크 시차 (PC · 마우스) ───────── */
+if(!RM&&matchMedia('(pointer:fine)').matches){ var ck=$('.cork'); window.addEventListener('mousemove',function(e){ var x=(e.clientX/innerWidth-.5)*-14, y=(e.clientY/innerHeight-.5)*-10; ck.style.setProperty('--px',x.toFixed(1)); ck.style.setProperty('--py',y.toFixed(1)); },{passive:true}); }
+
+/* ───────── 시작 ───────── */
+var h=(location.hash||'').replace('#',''); show(ORDER.indexOf(h)>=0?h:'intro',true);
+setTimeout(function(){document.body.classList.remove('boot');},3200);
+var cardQ=/[?&]card=(\d+)/.exec(location.search); if(cardQ){ show('cast',true); setTimeout(function(){openDoss(Math.min(PEOPLE.length-1,+cardQ[1]));},600); }   // 시험 · 공유용: ?card=N
+})();
+</script>
+<script src="/count.js" defer></script>
+</body>
+</html>
