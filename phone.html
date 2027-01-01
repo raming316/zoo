@@ -620,7 +620,7 @@ function UP(){ var y=(P&&P.fix)?P.yr:1, pos=String(P&&P.pos||''), k;
  return {k:k,yr:yr,co:co,g27:dept,g1:st&&grpMembers('g1',yr).length>=2,office:dept,camp:school,tt:st,cast:dept,inDept:dept,inSchool:school}; }
 function roomOn(k){ var U=UP(); if(k==='g27') return U.g27; if(k==='g1') return U.g1; if(k==='office') return U.office; if(k==='camp') return U.camp; return true; }
 function roomsInit(){ var U=UP(); if(U.yr){ ROOMS.g1.nm=U.co+' '+U.yr+'학년'; ROOMS.g1.sub=String(grpMembers('g1',U.yr).length+1); } }
-var TITLE='그니까 쟤는 나를 좋아하는데 걔도 나를 좋아하고 얘는 날 싫어하는거야 좋아하는거야 도대체 모르겠네 정신나간 이놈의 학교가.';
+var TITLE='그니까 쟤는 나를 좋아하는데 걔도 나를 좋아하고 얘는 날 싫어하는거야 좋아하는거야 도대체 모르겠네.';
 var DEPT='서울 한결예술대학교 연기과(연극). 여초 9:1, 남학생은 올해 신입생 하나뿐. 선후배 군기가 세고(집합 · 인사), 제작실습(조장=연출=캐스팅)이 한 해의 중심. 과 사람들은 성 · 돈 · 외모 · 연애 얘기를 돌려 말하지 않는다.';
 var DEPT_F=DEPT.split('남학생은 올해 신입생 하나뿐.').join('남학생은 없다 — 올해도 전원 여자.');
 function DEPTX(){ if(P.sex==='여') return DEPT_F; var U=UP(), t=''; if(U.k==='ta') t='남학생은 없다 — 남자는 학과 조교 하나.'; else if(U.k==='student'&&U.yr!==1) t='남학생은 '+U.yr+'학년 하나뿐.'; else if(U.k!=='student') t='남학생은 없다 — 올해도 전원 여자.'; return t?DEPT.split('남학생은 올해 신입생 하나뿐.').join(t):DEPT; }
