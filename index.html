@@ -169,7 +169,14 @@ h1,h2,h3,h4,p{margin:0}
 .face .ph .fb{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--disp);font-size:44px;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.2);background:linear-gradient(160deg,var(--c1),var(--c2))}
 .face .nm{display:block;font-family:var(--disp);font-size:17px;margin-top:8px;line-height:1.2}
 .face .sb{display:block;font-size:12px;color:var(--dim);line-height:1.3}
-.face .nk{position:absolute;right:-6px;top:10px;font-family:var(--hand);font-size:17px;color:var(--pink);background:#fff;padding:0 6px;transform:rotate(8deg);box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.face .nk{position:absolute;right:-6px;top:10px;z-index:3;font-family:var(--hand);font-size:17px;color:var(--pink);background:#fff;padding:0 6px;transform:rotate(8deg);box-shadow:0 1px 3px rgba(0,0,0,.2)}   /* 도장은 그림(z-index 1) 위에 */
+.fem-row{display:grid;grid-template-columns:118px minmax(0,1fr);gap:16px;margin-top:12px;align-items:start}
+.face-mini{background:#fff;padding:6px 6px 8px;box-shadow:0 3px 8px rgba(40,20,5,.22);transform:rotate(-2.5deg)}
+.face-mini .ph{display:block;aspect-ratio:1/1;position:relative;overflow:hidden;background:linear-gradient(160deg,#ffd1e8,#ffe9a8)}
+.face-mini img{width:100%;height:100%;object-fit:cover;position:relative;z-index:1;display:block}
+.face-mini .fb{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--disp);font-size:34px;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.2)}
+.face-mini .cap{display:block;font-size:11.5px;color:var(--dim);margin-top:6px;text-align:center;line-height:1.3}
+.fem-row p{margin-top:0}.fem-row p+p{margin-top:8px}
 .face.hide{display:none}
 
 /* 자리 판 — 학생증 */
@@ -325,6 +332,7 @@ h1,h2,h3,h4,p{margin:0}
  .side.back{grid-template-columns:120px minmax(0,1fr)}
 }
 @media (max-width:600px){
+ .fem-row{grid-template-columns:96px minmax(0,1fr);gap:12px}
  .head{grid-template-columns:minmax(0,1fr);gap:16px;margin-top:6px}
  .cover{--r:-1.2deg;margin:10px 6px 0;padding:8px 8px 10px}
  .cover .ph{aspect-ratio:4/3}
@@ -419,10 +427,15 @@ h1,h2,h3,h4,p{margin:0}
        <div class="note lilac" style="--j:3"><b>전력 코미디</b>어두운 일도 웃기게 굴러가요. 다만 성인 작품이라 그 밑에 성인 장면이 있어요.</div>
       </div>
      </div>
-     <div class="sec paper pin g pp" style="--r:-.7deg;--i:3;margin-top:22px">
+     <div class="sec paper pin pp" style="--r:-.7deg;--i:3;margin-top:22px">
       <h2><b>여성 유저도</b></h2>
-      <p>유저가 여성이면 그냥 백합으로 자연스럽게 가요. 조교수의 「개인 지도」도 그대로 와요. 전 애인 장서아도 그대로 모델과 2학년이에요.</p>
-      <p style="color:var(--mute);font-size:13.5px">이름 · 성별 · 자리는 첫 화면의 폰에서 골라요. 본문에서 따로 적을 필요 없어요.</p>
+      <div class="fem-row">
+       <div class="face-mini"><span class="ph"><span class="fb">유</span><img src="img/face/fuser.webp" alt="여성 유저의 기본 모습" loading="lazy" onerror="this.remove()"></span><span class="cap">여성으로 시작하면<br>이 모습이에요</span></div>
+       <div>
+        <p>유저가 여성이면 그냥 백합으로 자연스럽게 가요. 조교수의 「개인 지도」도 그대로 와요. 전 애인 장서아도 그대로 모델과 2학년이에요.</p>
+        <p style="color:var(--mute);font-size:13.5px">이름 · 성별 · 자리는 첫 화면의 폰에서 골라요. 본문에서 따로 적을 필요 없어요.</p>
+       </div>
+      </div>
      </div>
     </div>
    </div>
