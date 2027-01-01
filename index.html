@@ -10,7 +10,8 @@
 <meta property="og:url" content="https://ramingpresent.com/zoo/">
 <meta property="og:title" content="그니까 쟤는 나를 좋아하는데 걔도 나를 좋아하고 얘는 날 싫어하는거야 좋아하는거야 도대체 모르겠네.">
 <meta property="og:description" content="연기과에 남학생은 당신 하나. 선배는 반말, 동기는 직진, 조교는 공지로만 말해요. 한 해를 이 과에서 보내요.">
-<meta property="og:image" content="https://ramingpresent.com/zoo/img/logo.webp"><!-- 공개 때 img/og.png(1200×630)로 -->
+<meta property="og:image" content="https://ramingpresent.com/zoo/img/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -71,7 +72,9 @@ h1,h2,h3,h4,p{margin:0}
 .head{display:grid;grid-template-columns:340px minmax(0,1fr);gap:30px;align-items:start;margin-top:14px}
 .cover{padding:12px 12px 16px;--r:-2.4deg;transform-origin:50% 0}
 .cover .ph{border-radius:2px;overflow:hidden;background:#e9dff2;aspect-ratio:2/3;position:relative}
-.cover .ph img{width:100%;height:100%;object-fit:cover}
+.cover .ph img{width:100%;height:100%;object-fit:cover;position:relative;z-index:1}
+.cover .ph picture{position:absolute;inset:0;display:block}
+.face .ph img,.shot img{position:relative;z-index:1}   /* 그림이 있으면 색 바탕(.fb) 위에 덮인다 */
 .cover .ph .fb{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;color:#fff;font-family:var(--disp);font-size:22px;text-align:center;
  background:linear-gradient(160deg,#ffb3c6,#c6b3ff 55%,#ffd166)}
 .cover .ph .fb small{font-family:var(--sans);font-size:12px;opacity:.9}
@@ -360,7 +363,7 @@ h1,h2,h3,h4,p{margin:0}
  <!-- ───── 머리 ───── -->
  <header class="head">
   <div class="cover paper pin pp">
-   <div class="ph"><img src="img/cover_pc.webp" alt="" class="pc" onerror="this.style.display='none'"><div class="fb"><span>표지</span><small>그림 준비 중</small></div></div>
+   <div class="ph"><div class="fb"><span>표지</span><small>그림 준비 중</small></div><picture><source media="(max-width:600px)" srcset="img/cover_m.webp"><img src="img/cover_pc.webp" alt="도초현이 객석에서 뒤돌아보는 표지" class="pc" onerror="this.style.display='none'"></picture></div>
    <div class="cap">2027 연기과 제작실습 · 캐스팅 보드</div>
   </div>
   <div class="notice paper pin b pp">
