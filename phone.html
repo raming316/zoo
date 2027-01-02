@@ -694,7 +694,23 @@ function tick(S,tv,first,newDay){ var p=parseT(tv), prev=(S.m!=null)?S.m:(CLK[S.
 function addD(d,n){ if(!okd(d)) return d; var x=dt(d); x.setDate(x.getDate()+n); return x.getFullYear()+'-'+pad(x.getMonth()+1)+'-'+pad(x.getDate()); }
 function isNight(S){ var m=S.m!=null?S.m:CLK[S.t]||540; return m>=1140||m<390; }
 /* 에셋 이미지 자리: IMGS[이름] = {av:'itimg 주소', pics:[{t:'장면 태그', u:'주소'}]}. 비어 있으면 색 아바타 · 색 타일로 그린다. 그림공방 프로젝트가 생기면 채움. */
-var IMGS={};
+/* v1.23: 그림공방 zoo → ITIMG(2027-01-02). 아바타 = face/{코드}.webp, 모먼트 사진 = 29 셀카 · 23 카페 · 28 주막 · 34 캠퍼스 · 35 객석 · 220 무대 · 321 축제(있는 번호만) */
+var IB='https://itimg.kr/8265/zoo/', ITAG={29:'셀카',23:'카페',28:'주막',34:'캠퍼스',35:'객석',220:'무대',321:'축제'}, IMGS={};
+[['도초현','chohyun',[29,23,28,34,35,220,321]],
+ ['이은율','eunyul',[29,23,28,34,35,220,321]],
+ ['신해원','haewon',[29,23,28,34,35,220,321]],
+ ['정다인','dain',[29,23,28,34,35,220,321]],
+ ['박소라','sora',[29,23,28,34,35,220,321]],
+ ['고나윤','nayun',[29,23,28,34,35,220,321]],
+ ['차해슬','haeseul',[29,23,28,34,35,220,321]],
+ ['임가온','gaon',[29,23,28,34,35,220,321]],
+ ['길다정','dajeong',[29,23,28,34,35,220,321]],
+ ['장서아','seoa',[29,23,28,34,35,220,321]],
+ ['김가람','garam',[29,23,28,34,35,220,321]],
+ ['하윤','hayun',[29,23,28,34,35,321]],
+ ['송은채','eunchae',[29,23,28,34,35,321]],
+ ['백학래','hakrae',[29,23,28,34,35]],
+ ['문소희','sohee',[29,23,28,34,35,321]]].forEach(function(r){ IMGS[r[0]]={av:IB+'face/'+r[1]+'.webp',pics:r[2].map(function(n){return {t:ITAG[n],u:IB+r[1]+'/'+n+'.webp'};})}; });
 function imgOf(n){ return IMGS[n]||null; }
 function pav(p,sz,r){ var c=p?p.c:'#aab1c4', im=p&&imgOf(p.n); return '<span class="pav" style="width:'+sz+'px;height:'+sz+'px;border-radius:'+(r||'50%')+';background:linear-gradient(135deg,'+c+'cc,'+c+')">'+(im&&im.av?'<img src="'+esc(im.av)+'" alt="" style="width:100%;height:100%;object-fit:cover;display:block">':ico('person',''))+'</span>'; }
 function picTags(n){ var im=imgOf(n); return im&&im.pics?im.pics.map(function(x){return x.t;}):[]; }
