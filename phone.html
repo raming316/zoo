@@ -200,12 +200,33 @@ function fake(o){
  return delay({ok:false,error:'bad_request'});
 }
 var TAG={id:'zoophone',d:'2027-03-02',t:'오후',wx:'맑음',l:'소극장',c:'길다정|도초현|이은율|신해원|김가람',f:'이은율:1',in:'신해원:4|연기과27:12|캠타:1|모먼트:2|사무실:1',ev:'OT 자기소개 · 무대 위 독백',u:USER.name||'나',g:USER.sex||'남'};
+
+/* ───────── 진짜 생성(2027-01-02 ~ 01-17): 중계 Worker air.ramingpresent.com → Claude.
+   Worker 가 닫혔거나(410 closed) · 키가 없거나 · 서버 오류면 위의 미리 써 둔 글로 조용히 돌아간다.
+   rate_limit 만은 그대로 폰에 넘겨 「N초 뒤 다시」 토스트가 뜨게 한다. 로컬(127.0.0.1)에선 Origin 이 달라 거절되므로 늘 미리 써 둔 글. */
+var AIR=(location.hostname==='ramingpresent.com')?'https://air.ramingpresent.com':'';
+var AIR_ON=null; /* null 모름 · true 켜짐 · false 꺼짐(닫힘 · 키 없음) */
+function airNote(on){ AIR_ON=on; try{ var n=document.querySelector('.note'); if(n) n.textContent=on?'지금은 답장 · 글 · 댓글을 AI가 그 자리에서 새로 써요(1월 17일까지 체험). 본편으로 보내는 버튼은 여기선 동작하지 않아요.':'답장 · 글 · 댓글은 미리 써 둔 것 중에서 나와요. 진짜 폰은 작품 안에서 그 자리에서 새로 써요. 본편으로 보내는 버튼은 여기선 동작하지 않아요.'; }catch(e){} }
+function air(o){
+ if(!AIR||AIR_ON===false) return fake(o);
+ var ctl=('AbortController' in window)?new AbortController():null, tm=ctl?setTimeout(function(){ctl.abort();},40000):0;
+ return fetch(AIR,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({prompt:o.prompt,context:o.context,format:o.format,maxTokens:o.maxTokens}),signal:ctl?ctl.signal:undefined})
+  .then(function(r){ return r.json().then(function(j){ return {st:r.status,j:j}; }); })
+  .then(function(x){ clearTimeout(tm); var j=x.j||{};
+   if(j.ok){ if(AIR_ON!==true) airNote(true); return j; }
+   if(j.error==='rate_limit'||j.error==='busy') return j;             /* 폰이 「N초 뒤 다시」로 안내 */
+   if(j.error==='closed'||j.error==='unavailable'&&x.st===503) airNote(false);  /* 기간 끝 · 키 없음 → 이후로는 묻지 않고 미리 써 둔 글 */
+   return fake(o); })
+  .catch(function(){ clearTimeout(tm); return fake(o); });
+}
 window.LT={vars:TAG,
  getContext:function(){ return delay({ok:true,values:STORE,prevUser:'demo-u',prevChar:'demo-c',current:CUR},150); },
  setValue:function(k,v){ STORE[k]=String(v); persist(); return delay({ok:true},40); },
  scene:{read:function(){ return delay({ok:true,values:SCN,revision:'r'+SEQ,writable:true},120); }, save:function(rev,ch){ SEQ++; Object.keys(ch).forEach(function(k){ if(ch[k]===null) delete SCN[k]; else SCN[k]=ch[k]; }); persist(); return delay({ok:true,revision:'r'+SEQ},60); }},
- generate:fake, sendToAI:function(){ return delay({ok:false,error:'preview'},200); }, autosize:function(){} };
+ generate:air, sendToAI:function(){ return delay({ok:false,error:'preview'},200); }, autosize:function(){} };
 window.LT.generate.limits={demo:true};
+/* 처음 열 때 Worker 가 열려 있고 키가 있으면 안내문을 미리 바꾼다(한 번, GET 은 호출 수에 안 들어감) */
+if(AIR){ try{ fetch(AIR).then(function(r){return r.json();}).then(function(j){ if(j&&j.error==='open'&&j.key) airNote(true); else airNote(false); }).catch(function(){}); }catch(e){} }
 })();
 </script>
 </head>
