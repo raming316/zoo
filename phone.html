@@ -206,7 +206,7 @@ var TAG={id:'zoophone',d:'2027-03-02',t:'오후',wx:'맑음',l:'소극장',c:'�
    rate_limit 만은 그대로 폰에 넘겨 「N초 뒤 다시」 토스트가 뜨게 한다. 로컬(127.0.0.1)에선 Origin 이 달라 거절되므로 늘 미리 써 둔 글. */
 var AIR=(location.hostname==='ramingpresent.com')?'https://air.ramingpresent.com':'';
 var AIR_ON=null; /* null 모름 · true 켜짐 · false 꺼짐(닫힘 · 키 없음) */
-function airNote(on){ AIR_ON=on; try{ var n=document.querySelector('.note'); if(n) n.textContent=on?'지금은 답장 · 글 · 댓글을 AI가 그 자리에서 새로 써요(1월 17일까지 체험). 본편으로 보내는 버튼은 여기선 동작하지 않아요.':'답장 · 글 · 댓글은 미리 써 둔 것 중에서 나와요. 진짜 폰은 작품 안에서 그 자리에서 새로 써요. 본편으로 보내는 버튼은 여기선 동작하지 않아요.'; }catch(e){} }
+function airNote(on){ AIR_ON=on; try{ parent.postMessage({zooAir:!!on},'*'); }catch(e){} try{ var n=document.querySelector('.note'); if(n) n.textContent=on?'지금은 답장 · 글 · 댓글을 AI가 그 자리에서 새로 써요(1월 17일까지 체험). 본편으로 보내는 버튼은 여기선 동작하지 않아요.':'답장 · 글 · 댓글은 미리 써 둔 것 중에서 나와요. 진짜 폰은 작품 안에서 그 자리에서 새로 써요. 본편으로 보내는 버튼은 여기선 동작하지 않아요.'; }catch(e){} }
 function air(o){
  if(!AIR||AIR_ON===false) return fake(o);
  var ctl=('AbortController' in window)?new AbortController():null, tm=ctl?setTimeout(function(){ctl.abort();},40000):0;
