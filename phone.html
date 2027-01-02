@@ -702,7 +702,7 @@ function picUrl(n,t){ var im=imgOf(n); if(!im||!im.pics||!im.pics.length) return
 function tileBg(k,u){ return u?'url('+u+') center/cover':tile(k); }
 function stage(v){ return v>=80?'연인':v>=60?'특별':v>=40?'친구':v>=20?'아는 사이':'낯섦'; }
 /* ───── 상태 ───── */
-var MYKEY=''; var P={name:'',sex:''}, S=null, RO=false, NOTE='', VIEW='lock', PREV='', ARG='', BUSY=false, INP={}, TF='all', TQ=null, SC={values:{},revision:null,writable:false,ok:false}, SHEET='', TM=null;
+var MYKEY=''; var P={name:'',sex:''}, S=null, RO=false, NOTE='', VIEW='lock', PREV='', HST=[], ARG='', BUSY=false, INP={}, TF='all', TQ=null, SC={values:{},revision:null,writable:false,ok:false}, SHEET='', TM=null;
 function newState(d){ return {d:okd(d)?d:'2027-03-02',t:'아침',m:null,w:'맑음',l:'',cast:[],rel:{},un:{},ev:[],px:[],cal:[],led:[],team:null,job:null,mo:500000,n:0,d0:1}; } /* v1.22: 설정을 건너뛰어도 지갑 50만 원(설정 카드의 「비우면 50만 원」과 같게) */
 function teamParse(s){ var a=String(s||'').split('|').map(function(x){return x.trim();}); if(a.length<2||!a[0]) return null; return {dir:a[0].slice(0,10),play:(a[1]||'').slice(0,30),me:(a[2]||'').slice(0,20),mem:(a[3]||'').split(/[,·]/).map(function(x){return x.trim();}).filter(Boolean).slice(0,8)}; }
 var WDN=['월','화','수','목','금','토','일'];
@@ -908,7 +908,10 @@ function homeView(){ var h='<div class="scr wp17 home">'+sbar(true)+widgets()+'<
  h+='</div><div class="sp"></div><button class="srch" data-v="talk" data-tq="1">'+ico('srch')+' 검색</button><div class="dock">';
  [['talk',talkUn(S)],['camp',S.un.camp||0],['moment',S.un.moment||0],['me',0]].filter(function(a){ return a[0]!=='camp'||U.camp; }).forEach(function(a){ h+='<button class="ap" data-v="'+a[0]+'">'+appIc(a[0],56)+(a[1]?'<span class="bd">'+a[1]+'</span>':'')+'</button>'; });
  h+='</div><div class="hi"></div></div>'; return h; }
-function backTo(def){ var p=PREV||'', i=p.indexOf(':'), k=i<0?p:p.slice(0,i); if(!p||p===VIEW||k==='lock'||k===(VIEW.indexOf(':')<0?VIEW:VIEW.slice(0,VIEW.indexOf(':')))) return def; return p; }
+/* 뒤로: 화면 기록(HST)을 거슬러 올라가 지금 화면과 종류가 다른 가장 최근 화면으로. 한 칸 PREV 만 쓰던 때는 프로필 → 메시지 → 뒤로 → 프로필 → 뒤로 → 메시지… 로 핑퐁이 났다(시험 독자 피드백 2027-01-02) */
+function kindOf(v){ var i=(v||'').indexOf(':'); return i<0?(v||''):v.slice(0,i); }
+function nav(v){ if(v===VIEW) return; if(HST.length&&HST[HST.length-1]===v) HST.pop(); else { HST.push(VIEW); if(HST.length>16) HST.shift(); } PREV=VIEW; VIEW=v; }
+function backTo(def){ var ck=kindOf(VIEW); for(var i=HST.length-1;i>=0;i--){ var p=HST[i], k=kindOf(p); if(!p||p===VIEW||k==='lock'||k===ck) continue; return p; } return def; }
 function appHd(title,back,ics,cls){ return '<div class="hd'+(cls?' '+cls:'')+'">'+(back!==false?'<button class="bk" data-v="'+(back||'home')+'">'+ico('chev')+'</button>':'')+'<span>'+title+'</span><div class="ics">'+(ics||'')+'</div></div>'; }
 function roomList(){ var rows=[]; var keys=['g27','g1','office'].filter(roomOn).concat(PEOPLE.filter(function(p){return p.n!=='백학래'&&p.n!=='하윤';}).map(function(p){return p.n;}));
  keys.forEach(function(k){ var ls=talk(k), last=ls[ls.length-1], un=S.un[k]||0; var sc=(last&&okd(last.d)?dt(last.d).getTime()/864e5*1440+(last.m||0):0)+(un?1e9:0); if(!last&&!un) sc=-1; rows.push({k:k,last:last,un:un,sc:sc}); });
@@ -1000,8 +1003,8 @@ function myLine(){ var U=UP(), pos=P.fix&&P.pos?P.pos.split('(')[0].trim():''; i
 function follows(){ return scGet('follow',{}); }
 function isFol(n){ return !!follows()[n]||(S.rel[n]||0)>0; }
 function mactItems(){ var F=feed(), items=[]; F.posts.filter(function(p){return p.mine;}).forEach(function(p){ (p.cmts||[]).filter(function(c){return !c.mine;}).slice(-3).reverse().forEach(function(c){ items.push({k:p.k,n:c.n,t:'댓글: '+c.t}); }); if(p.likes) items.push({k:p.k,n:'',t:p.likes+'명이 회원님의 게시물을 좋아합니다'}); }); return items; }
-function momHd(title){ return '<div class="hd"><button class="bk" data-v="home" style="font-style:normal">'+ico('chev')+'</button>'+title+'<div class="ics"><button data-v="mwrite" aria-label="새 게시물">'+ico('plussq')+'</button><button data-v="mact" aria-label="알림">'+ico('heart')+(S.un.moment?'<em></em>':'')+'</button><button data-v="talk" aria-label="메시지">'+ico('planeo')+'</button></div></div>'; }
-function momTab(on){ return '<div class="tab"><button'+(on==='moment'?' class="on"':'')+' data-v="moment">'+ico(on==='moment'?'homef':'homeo')+'</button><button'+(on==='msearch'?' class="on"':'')+' data-v="msearch">'+ico('srch')+'</button><button data-v="mwrite">'+ico('plussq')+'</button><button'+(on==='mact'?' class="on"':'')+' data-v="mact">'+ico(on==='mact'?'heartf':'heart')+'</button><button'+(on==='mprof'?' class="on"':'')+' data-v="mprof"><span class="meic">'+ico('person','')+'</span></button></div>'; }
+function momHd(title){ return '<div class="hd"><button class="bk" data-v="home" style="font-style:normal">'+ico('chev')+'</button>'+title+'<div class="ics"><button data-v="mwrite" aria-label="새 게시물">'+ico('plussq')+'</button><button data-v="mact" aria-label="알림">'+ico('bell')+(S.un.moment?'<em></em>':'')+'</button><button data-v="talk" aria-label="메시지">'+ico('planeo')+'</button></div></div>'; }
+function momTab(on){ return '<div class="tab"><button'+(on==='moment'?' class="on"':'')+' data-v="moment">'+ico(on==='moment'?'homef':'homeo')+'</button><button'+(on==='msearch'?' class="on"':'')+' data-v="msearch">'+ico('srch')+'</button><button data-v="mwrite">'+ico('plussq')+'</button><button'+(on==='mact'?' class="on"':'')+' data-v="mact">'+ico('bell')+'</button><button'+(on==='mprof'?' class="on"':'')+' data-v="mprof"><span class="meic">'+ico('person','')+'</span></button></div>'; }
 function postCard(p){ var pp=PI[p.n], mine=!!p.mine, who=mine?myHandle():p.id, nc=p.cmts?p.cmts.length:(p.cm||0);
  var h='<div class="pst"><button class="ph2" data-v="'+(mine?'mprof':'prof:'+p.n)+'"><div class="av"><i style="background:'+(pp?pp.c:'#6b7186')+'">'+ico('person','')+'</i></div><div>'+esc(who)+'<small>'+esc(p.place||'한결예술대학교')+'</small></div></button>';
  h+='<div class="img" style="background:'+tileBg(p.k,p.img)+'"><span class="dots">1/1</span>'+(p.img?'':'<span class="cap0">'+esc(p.cap0)+'</span>')+'</div>';
@@ -1027,7 +1030,7 @@ function mwriteView(){ var h='<div class="scr app ig">'+sbar(false)+appHd('새 �
  h+='<div style="font-size:11px;color:#8e8e93;padding:4px 2px">장소: '+esc(S.l||'한결예술대학교')+' · 올리면 과 사람들 댓글이 곧 달려요.</div></div>';
  h+='<div class="act2" style="padding:8px 14px 24px"><button data-mpost="1"'+(BUSY?' disabled':'')+' style="background:#0095f6">'+(BUSY?'올리는 중…':'공유')+'</button><button class="o" data-v="moment">취소</button></div><button class="hi dk" data-v="home" aria-label="홈"></button></div>'; return h; }
 function mactView(){ var items=mactItems(), h='<div class="scr app ig">'+sbar(false)+appHd('알림','moment','')+'<div class="body">';
- if(S.un.moment) h+='<button class="mc" data-v="moment" style="width:100%;background:#f0f7ff"><span class="pav" style="width:28px;height:28px;border-radius:50%;background:#0095f6">'+ico('heart','')+'</span><div><b>새 소식 '+S.un.moment+'</b>피드에서 새 게시물을 받아 보세요</div></button>';
+ if(S.un.moment) h+='<button class="mc" data-v="moment" style="width:100%;background:#f0f7ff"><span class="pav" style="width:28px;height:28px;border-radius:50%;background:#0095f6">'+ico('bell','')+'</span><div><b>새 소식 '+S.un.moment+'</b>피드에서 새 게시물을 받아 보세요</div></button>';
  if(!items.length&&!S.un.moment) h+='<div class="empty">아직 알림이 없어요.<br>게시물을 올리면 반응이 여기 와요.</div>';
  items.slice(0,20).forEach(function(x){ var cp=PI[x.n]; h+='<button class="mc" data-v="mcm:'+x.k+'" style="width:100%"><span class="pav" style="width:28px;height:28px;border-radius:50%;background:'+(cp?cp.c:'#ff3040')+'">'+ico(cp?'person':'heart','')+'</span><div>'+(cp?'<b>'+esc(cp.id)+'</b>':'')+esc(x.t)+'</div></button>'; });
  var fl=Object.keys(follows()); if(fl.length) h+='<div style="padding:10px 14px 4px;font-size:11px;color:#8e8e93">팔로잉 '+fl.length+'명</div>';
@@ -1148,7 +1151,7 @@ root.addEventListener('click',function(e){ var t=e.target; while(t&&t!==root){
  if(t.hasAttribute('data-mcm')){ if(!t.disabled) mcmSend(t.getAttribute('data-mcm')); return; }
  if(t.hasAttribute('data-mpost')){ if(!t.disabled) mpostSubmit(); return; }
  if(t.hasAttribute('data-tf')){ TF=t.getAttribute('data-tf'); draw(); return; }
- if(t.hasAttribute('data-tq')){ if(t.hasAttribute('data-v')){ PREV=VIEW; VIEW=t.getAttribute('data-v'); SHEET=''; } TQ=t.getAttribute('data-tq')==='1'?(TQ===null?'':TQ):null; draw(); var tq2=document.getElementById('zpTq'); if(tq2) tq2.focus(); return; }
+ if(t.hasAttribute('data-tq')){ if(t.hasAttribute('data-v')){ nav(t.getAttribute('data-v')); SHEET=''; } TQ=t.getAttribute('data-tq')==='1'?(TQ===null?'':TQ):null; draw(); var tq2=document.getElementById('zpTq'); if(tq2) tq2.focus(); return; }
  if(t.hasAttribute('data-clike')){ if(RO||!SC.writable){ toast('가장 최근 답변의 폰에서만 돼요'); return; } var ca=t.getAttribute('data-clike').split(':'), CB=board(), cq=null; CB.posts.forEach(function(x){ if(x.id===ca[0]) cq=x; }); var cmt=cq&&cq.comments&&cq.comments[+ca[1]]; if(cmt){ if(cmt.ml){ delete cmt.ml; cmt.likes=Math.max(0,(cmt.likes||0)-1); } else { cmt.ml=1; cmt.likes=(cmt.likes||0)+1; } scSet('board',CB); draw(); } return; }
  if(t.hasAttribute('data-save')||t.hasAttribute('data-follow')||t.hasAttribute('data-like')){ if(RO||!SC.writable){ toast('가장 최근 답변의 폰에서만 돼요'); return; } }
  if(t.hasAttribute('data-save')){ var F2=feed(); F2.posts.forEach(function(p){ if(p.k===t.getAttribute('data-save')) p.saved=!p.saved; }); scSet('feed',F2); draw(); return; }
@@ -1162,7 +1165,7 @@ root.addEventListener('click',function(e){ var t=e.target; while(t&&t!==root){
  if(t.hasAttribute('data-job')){ if(!t.disabled) jobAct(t.getAttribute('data-job')); return; }
  if(t.hasAttribute('data-stop')) return;
  if(t.hasAttribute('data-sheet')){ SHEET=t.getAttribute('data-sheet'); draw(); return; }
- if(t.hasAttribute('data-v')){ var v=t.getAttribute('data-v'); SHEET=''; if(v!==VIEW) PREV=VIEW; VIEW=v; var i=v.indexOf(':'); var k=i<0?v:v.slice(0,i), x=i<0?'':v.slice(i+1);
+ if(t.hasAttribute('data-v')){ var v=t.getAttribute('data-v'); SHEET=''; nav(v); var i=v.indexOf(':'); var k=i<0?v:v.slice(0,i), x=i<0?'':v.slice(i+1);
   if(k==='prof'&&x&&!(PI[x]&&PI[x].id)) VIEW='people';
   draw(); return; }
  t=t.parentNode; } });
