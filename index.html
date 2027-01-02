@@ -12,6 +12,8 @@
 <meta property="og:description" content="연기과에 남학생은 당신 하나. 선배는 반말, 동기는 직진, 조교는 공지로만 말해요. 한 해를 이 과에서 보내요.">
 <meta property="og:image" content="https://ramingpresent.com/zoo/img/og.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="코르크 보드 위 캐스팅 보드 — 도초현이 객석에서 뒤돌아보는 표지와 작품 제목">
+<link rel="icon" href="img/logo.webp" type="image/webp">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -110,7 +112,7 @@ h1,h2,h3,h4,p{margin:0}
  background:linear-gradient(rgba(201,146,88,.96),rgba(201,146,88,.9) 70%,rgba(201,146,88,0));backdrop-filter:blur(3px)}
 .tabs::-webkit-scrollbar{display:none}
 @media (max-width:600px){.tabs{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent);scroll-padding-inline:14px}}
-@media (max-width:600px){.tabs{margin:24px -14px 0;padding:10px 14px 8px}}
+@media (max-width:600px){.tabs{margin:24px -14px 0;padding:10px 120px 8px 14px}}   /* 오른쪽 여백: 방문자 배지(고정 · 오른쪽 위)가 마지막 탭을 가리지 않게(2027-01-02 검수) */
 .tab{flex:0 0 auto;position:relative;padding:9px 18px 8px;font-family:var(--disp);font-size:17px;line-height:1.1;color:#4a3317;
  background:rgba(255,236,160,.82);box-shadow:0 2px 3px rgba(0,0,0,.2);transform:rotate(var(--tr,-1deg));transition:transform .2s var(--pop),background .2s;white-space:nowrap}
 .tab:nth-child(2n){--tr:1.1deg;background:rgba(255,190,215,.85)}
@@ -123,7 +125,7 @@ h1,h2,h3,h4,p{margin:0}
 .tab small{display:block;font-family:var(--sans);font-size:10.5px;letter-spacing:.14em;color:var(--dim);margin-top:2px}
 
 /* ───────────── 판 (탭 내용) ───────────── */
-.stage{position:relative;margin-top:26px;min-height:420px}
+.stage{position:relative;margin-top:26px;min-height:420px;overflow-x:clip}
 .panel{display:none}
 .panel.on{display:block}
 .panel .g{display:grid;gap:22px 20px}
@@ -385,13 +387,13 @@ h1,h2,h3,h4,p{margin:0}
 
  <!-- ───── 탭 ───── -->
  <nav class="tabs" role="tablist" aria-label="항목">
-  <button class="tab" role="tab" data-tab="intro" style="--i:0">소개<small>ABOUT</small></button>
-  <button class="tab" role="tab" data-tab="cast" style="--i:1">캐스팅<small>CAST · 15</small></button>
-  <button class="tab" role="tab" data-tab="seat" style="--i:2">당신의 자리<small>YOUR SEAT</small></button>
-  <button class="tab" role="tab" data-tab="year" style="--i:3">한 해<small>CALENDAR</small></button>
-  <button class="tab" role="tab" data-tab="phone" style="--i:4">폰<small>PHONE</small></button>
-  <button class="tab" role="tab" data-tab="shots" style="--i:5">장면<small>SCENES</small></button>
-  <button class="tab" role="tab" data-tab="start" style="--i:6">시작하기<small>PLAY</small></button>
+  <button class="tab" role="tab" data-tab="intro" aria-controls="p-intro" style="--i:0">소개<small>ABOUT</small></button>
+  <button class="tab" role="tab" data-tab="cast" aria-controls="p-cast" style="--i:1">캐스팅<small>CAST · 15</small></button>
+  <button class="tab" role="tab" data-tab="seat" aria-controls="p-seat" style="--i:2">당신의 자리<small>YOUR SEAT</small></button>
+  <button class="tab" role="tab" data-tab="year" aria-controls="p-year" style="--i:3">한 해<small>CALENDAR</small></button>
+  <button class="tab" role="tab" data-tab="phone" aria-controls="p-phone" style="--i:4">폰<small>PHONE</small></button>
+  <button class="tab" role="tab" data-tab="shots" aria-controls="p-shots" style="--i:5">장면<small>SCENES</small></button>
+  <button class="tab" role="tab" data-tab="start" aria-controls="p-start" style="--i:6">시작하기<small>PLAY</small></button>
  </nav>
 
  <main class="stage" id="stage">
@@ -404,7 +406,7 @@ h1,h2,h3,h4,p{margin:0}
       <h2><b>어떤 이야기인가요?</b><small>정해진 줄거리 없음 · 달력에 적힌 일은 날짜가 되면 일어나요</small></h2>
       <p>서울 어딘가의 사립대 「한결예술대학교」 연기과. 연극만 하는 과예요. 한 학년 서른 명에 여초 9:1, 서열은 나이가 아니라 학년이고, 재수 · 삼수가 흔해서 스무 살 선배가 스물다섯 후배에게 반말을 해요.</p>
       <p>2027년 3월 2일 오후 두 시, 소극장. 신입생은 한 명씩 무대에 올라 입시 때 했던 연기를 그대로 다시 하고, 이름을 크게 말하고, 90도로 인사한 뒤 내려와요. 그게 전부라고 했어요. 그게 전부일 리가 없었죠.</p>
-      <div class="quote">「이 과는 동물원이고 사육사가 없다.」<small>— 커스텀 시작의 첫 줄</small></div>
+      <div class="quote">「이 과는 사육사 없는 동물원이다.」<small>— 커스텀 시작의 첫 줄</small></div>
       <p>그 뒤로는 당신이 정해요. 주막에서 필름이 끊기고, 다음 날 단톡에 「어제 누구 집에서 잤냐」가 올라오고, 조 편성 · 캐스팅 · MT · 축제 주점 · 공연이 달력대로 찾아와요. 누구와 엮일지는 안 정해져 있어요. 쟤 · 걔 · 얘는 플레이 중 누구든 돼요.</p>
      </div>
      <div class="sec paper tape pp" style="--r:.6deg;--i:1;margin-top:22px">
@@ -467,7 +469,7 @@ h1,h2,h3,h4,p{margin:0}
   <section class="panel" id="p-year" role="tabpanel">
    <div class="sec paper tape c pp" style="--r:-.4deg;--i:0">
     <h2><b>한 해 달력</b><small>2027년 3월 OT → 2028년 2월 학위수여식 · 옆으로 끌어 보세요</small></h2>
-    <p>과 사람 누구나 아는 날들이에요. 폰 캘린더에도 똑같이 들어 있어요. 날짜 사이사이에 무슨 일이 생길지는 적혀 있지 않아요. 당신이 끼어들면 결과가 달라져요.</p>
+    <p>과 사람 누구나 아는 날들이에요. 큰 일정은 폰 캘린더에도 들어 있어요. 날짜 사이사이에 무슨 일이 생길지는 적혀 있지 않아요. 당신이 끼어들면 결과가 달라져요.</p>
     <div class="strip" id="strip"><div class="months" id="months"></div></div>
     <div class="legend"><span><i style="background:#ffb3c6"></i>1학기</span><span><i style="background:#a9d5ff"></i>여름방학</span><span><i style="background:#ffc38a"></i>2학기</span><span><i style="background:#c9d0ff"></i>겨울 · 졸업</span><span>압정 꽂힌 메모 = 큰 행사</span></div>
    </div>
@@ -478,9 +480,9 @@ h1,h2,h3,h4,p{margin:0}
    <div class="g">
     <div class="pp demo" style="--i:0">
      <div class="demo-tag"><b>체험판</b> 직접 눌러 보세요 — 손잡이를 누르면 열려요</div>
-     <iframe id="phoneFrame" title="폰 체험판 — 작품 속 폰을 그대로 돌려 볼 수 있어요" data-src="phone.html?v=air1" scrolling="no" allow="clipboard-write"></iframe>
-     <noscript><p>폰 체험판은 자바스크립트가 켜져 있어야 보여요. <a href="phone.html?v=air1">따로 열기</a></p></noscript>
-     <p class="demo-cap" id="demoCap"><span id="demoCapText">답장 · 글 · 댓글은 미리 써 둔 것 중에서 나와요. 작품 안에서는 루나톡의 LUNA AIR가 그 자리에서 새로 써요.</span> <a href="phone.html?v=air1" target="_blank" rel="noopener">새 창에서 크게 보기 ↗</a></p>
+     <iframe id="phoneFrame" title="폰 체험판 — 작품 속 폰을 그대로 돌려 볼 수 있어요" data-src="phone.html?v=air2" scrolling="no" allow="clipboard-write"></iframe>
+     <noscript><p>폰 체험판은 자바스크립트가 켜져 있어야 보여요. <a href="phone.html?v=air2">따로 열기</a></p></noscript>
+     <p class="demo-cap" id="demoCap"><span id="demoCapText">답장 · 글 · 댓글은 미리 써 둔 것 중에서 나와요. 작품 안에서는 루나톡의 LUNA AIR가 그 자리에서 새로 써요.</span> <a href="phone.html?v=air2" target="_blank" rel="noopener">새 창에서 크게 보기 ↗</a></p>
     </div>
     <div>
      <div class="sec paper pin pp" style="--r:.5deg;--i:1">
@@ -514,7 +516,7 @@ h1,h2,h3,h4,p{margin:0}
   <section class="panel" id="p-shots" role="tabpanel">
    <div class="sec paper pin y pp" style="--r:.4deg;--i:0">
     <h2><b>장면들</b><small>그림 미리 보기 · 누르면 크게</small></h2>
-    <p>인물마다 사복 · 연습복 · 무대 · 격식 · 실내복 다섯 벌, 표정 열아홉 가지와 연기 표정 열 가지, 상황 그림이 있어요. 공개 뒤 채워져요.</p>
+    <p>인물마다 사복 · 연습복 · 무대 · 격식 · 실내복 최대 다섯 벌, 표정 열아홉 가지와 연기 표정 열 가지, 상황 그림이 있어요. 나머지 그림은 그림 미리보기에서 볼 수 있어요.</p>
     <div class="shots" id="shotgrid"></div>
    </div>
   </section>
@@ -528,6 +530,7 @@ h1,h2,h3,h4,p{margin:0}
       <ol class="steps">
        <li><b>루나톡에서 작품을 열어요.</b> 시작 상황은 「신입생」과 「커스텀」 둘이에요.</li>
        <li><b>첫 화면의 폰에서 이름 · 성별 · 자리를 골라요.</b> 「이야기 시작」을 누르면 OT가 시작돼요.</li>
+       <li><b>답변 분량은 1.5배가 잘 맞아요.</b> 루나톡 채팅 설정의 「출력」을 ×1.5로 두면 대사와 지문이 균형 있게 나와요. 더 올리면 지문만 길어져요.</li>
        <li><b>답변 아래 폰을 열어 보세요.</b> 담톡에 답장하고, 캠타를 읽고, 달력을 확인해요. 읽은 건 본편이 기억해요.</li>
       </ol>
       <div class="btns"><a class="btn pink" href="#" data-luna>루나톡에서 시작하기 →</a><button class="btn o" data-go="seat">자리 먼저 보기</button></div>
@@ -538,7 +541,7 @@ h1,h2,h3,h4,p{margin:0}
      <div class="sec paper tape pp" style="--r:.6deg;--i:1">
       <h2><b>업데이트 노트</b></h2>
       <ul class="updates">
-       <li><b>공개 전</b><span>캐스팅 보드 홈페이지 열림. 그림 · 루나톡 주소는 공개와 함께 채워져요.</span></li>
+       <li><b>공개 전</b><span>캐스팅 보드 홈페이지 열림. 루나톡 주소는 공개와 함께 채워져요.</span></li>
       </ul>
      </div>
      <div class="logo pp" style="--i:2"><img src="img/logo.webp" alt="캠퍼스물 로고"></div>
@@ -564,7 +567,7 @@ h1,h2,h3,h4,p{margin:0}
  <div class="dnav"><button id="dprev">← 이전</button><button id="dflip">뒤집기</button><button id="dnext">다음 →</button></div>
 </div>
 <!-- 라이트박스 -->
-<div class="lb" id="lb"><figure><div class="ph" id="lbph"></div><figcaption id="lbcap"></figcaption></figure></div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="장면 크게 보기"><figure><div class="ph" id="lbph"></div><figcaption id="lbcap"></figcaption></figure></div>
 
 <script>
 (function(){
@@ -587,7 +590,7 @@ var PEOPLE = [
   line:'아싸인데 과에서 연기 1등. 자리마다 딴사람이에요 — 공석에선 할 말만 짧게, 맞는 주제가 나오면 눈을 밝히고 조잘조잘. 둘이 있으면 또 다르대요.',
   q:'…네. 체호프요. 이유는 없어요.', tags:['검은 단발','회색 후드','짧은 손톱','체호프'], sns:'@haewon___ (소개 빈칸)', first:'OT 반대쪽 옆자리. 한 번도 이쪽을 안 봐요.'},
  {c:'garam', n:'김가람', r:'1학년 · 현역', a:'20', g:'1', nick:'증인', c1:'#e8eef5', c2:'#b8c7d9',
-  line:'유일하게 멀쩡한 동기. 공석에선 정중하게 핵심을 찌르고(「그게… 정상입니까?」), 사석에선 「아니야~ 어떻게든 되겠지~」. 외부 공연을 뛰어서 학교엔 6~70%만 나와요.',
+  line:'유일하게 멀쩡한 동기. 공석에선 정중하게 핵심을 찌르고(「그게… 정상입니까?」), 사석에선 「아니야~ 어떻게든 되겠지~」. 외부 공연을 뛰어서 학교엔 60~70%만 나와요.',
   q:'그새 또 뭔 일 있었어?', tags:['흰 포니테일','학과 점퍼','학점인정제','모든 사건의 관객'], sns:'@kim.garam', first:'OT 뒷줄 가운데, 손을 들고 질문해요.'},
  {c:'dain', n:'정다인', r:'2학년', a:'22', g:'2', nick:'순정녀', c1:'#cdb8ff', c2:'#efe6ff',
   line:'과의 순정녀. 흰 블라우스, 선배 말엔 「네네」, 부정어를 안 쓰고 「ㅎㅎ」를 붙여요. 연애 경험은 없다고 해요.',
@@ -629,8 +632,8 @@ var SEATS = [
  {n:'현역', s:'1학년 · 20', st:'신입생', b:'스무 살. 과에서 제일 어려요. 재수 · 삼수 동기가 선배처럼 굴어도 학년은 같아요. OT 소극장에서 시작.'},
  {n:'재수', s:'1학년 · 21', st:'신입생', b:'한 해 돌아왔어요. 같은 학번에 스무 살 현역이 있고, 2학년에 동갑이 있어요. 서열은 학년이라 그 동갑에게 「선배님」.'},
  {n:'삼수', s:'1학년 · 22', st:'신입생', b:'3학년 과대와 한 살 차이. 그래도 1학년이에요. 입시 연기 재현 무대가 세 번째 입시 같아요.'},
- {n:'편입 3학년', s:'3학년 · 23', st:'커스텀', b:'다른 학교에서 왔어요. 3학년인데 과 사정을 몰라요. 동기 단톡 「편입 동기」가 따로 생기고, 과대가 당신을 챙겨요.'},
- {n:'학점인정제 2학년', s:'2학년 · 22', st:'커스텀', b:'외부 공연을 뛰어서 학교엔 60~70%만 나와요. 김가람과 같은 자리. 「그새 또 뭔 일 있었어?」가 당신 대사가 돼요.'},
+ {n:'편입 3학년', s:'3학년 · 23', st:'커스텀', b:'다른 학교에서 왔어요. 3학년인데 과 사정을 몰라요. 3학년 동기 단톡이 따로 생기고, 과대가 당신을 챙겨요.'},
+ {n:'학점인정제 2학년', s:'2학년 · 22', st:'커스텀', b:'외부 공연을 뛰어서 학교엔 60~70%만 나와요. 김가람처럼 학점인정제를 쓰는 자리예요. 「그새 또 뭔 일 있었어?」가 당신 대사가 돼요.'},
  {n:'복학 2학년', s:'2학년 · 23', st:'커스텀', b:'남성이면 전역 복학, 여성이면 휴학 복학. 알던 동기는 3학년이 됐고, 지금 2학년은 모르는 얼굴들이에요.'},
  {n:'학과 조교', s:'대학원 · 26', st:'커스텀', b:'하윤과 같은 사무실. 공지를 당신이 올려요. 집합 사유도 당신이 적어요. 과의 모든 일을 가장 먼저 알게 돼요.'},
  {n:'직접 적기', s:'당신이 정함', st:'신입생 · 커스텀', b:'타과생 · 외부 배우 · 극장 알바 · 교환학생… 자리와 사정을 적으면 폰과 사람들이 거기에 맞춰요.'}
@@ -644,7 +647,7 @@ var MONTHS = [
  {m:'2027.06', t:'6월', s:'s1', tag:'공연', ev:[['04 (금) · 05 (토)','1학기 제작실습 공연 → 쫑파티',1],['14~18','기말 실기'],['21 (월)','종강'],['25 (금)','종강 총회 · 뒤풀이'],['28 (월)','성적 공시']]},
  {m:'2027.07', t:'7월', s:'s2', tag:'여름방학', ev:[['05 (월)~','달빛 여름 공연 시즌 · 알바 성수기'],['30 (금)','과 여름 모임 (주막)',1]]},
  {m:'2027.08', t:'8월', s:'s2', tag:'여름방학', ev:[['16~20','2학기 수강신청'],['27 (금)','2학기 제작실습 사전 모임']]},
- {m:'2027.09', t:'9월', s:'s3', tag:'2학기', ev:[['01 (수)','2학기 개강',1],['06 (월)','조 편성 게시'],['13 (월)','리딩'],['14~16','추석 연휴'],['17 (금)','2학기 캐스팅표']]},
+ {m:'2027.09', t:'9월', s:'s3', tag:'2학기', ev:[['01 (수)','2학기 개강',1],['06 (월)','조 편성 게시'],['10 (금)','연출 지원 마감'],['13 (월)','리딩'],['14~16','추석 연휴'],['17 (금)','2학기 캐스팅표']]},
  {m:'2027.10', t:'10월', s:'s3', tag:'가을 축제', ev:[['04~08','중간 실기'],['14~15','가을 축제 · 15일 연기과 쇼케이스 (주점은 금지)',1],['18 (월)~','졸업 공연 연습 시작'],['22 (금)','소극장 대관 추첨']]},
  {m:'2027.11', t:'11월', s:'s3', tag:'공연', ev:[['22~25','셋업 · 리허설 주간'],['26 (금) · 27 (토)','2학기 제작실습 공연 → 쫑파티',1]]},
  {m:'2027.12', t:'12월', s:'s3', tag:'종강', ev:[['06~17','기말 실기'],['20 (월)','종강'],['24 (금) 20:00','과 송년회 (주막)',1]]},
@@ -750,9 +753,10 @@ function show(name,skipAnim){
 $$('.tab').forEach(function(t){t.addEventListener('click',function(){show(t.dataset.tab); window.scrollTo({top:Math.min(window.scrollY,$('#stage').offsetTop-70),behavior:'smooth'});});});
 $$('[data-go]').forEach(function(b){b.addEventListener('click',function(){show(b.dataset.go); $('#stage').scrollIntoView({behavior:'smooth',block:'start'});});});
 var ORDER=['intro','cast','seat','year','phone','shots','start'];
+window.addEventListener('hashchange',function(){ var h=location.hash.replace(/^#/,''); if(ORDER.indexOf(h)>=0&&h!==cur) show(h,true); });   /* 뒤로 가기 · 주소창 해시 변경도 탭에 반영(2027-01-02 검수) */
 document.addEventListener('keydown',function(e){
  if(doss.classList.contains('on')){ if(e.key==='Escape')closeDoss(); if(e.key==='ArrowRight')step(1); if(e.key==='ArrowLeft')step(-1); return; }
- if(lb.classList.contains('on')&&e.key==='Escape'){lb.classList.remove('on');return;}
+ if(lb.classList.contains('on')){ if(e.key==='Escape') lb.classList.remove('on'); return; }   /* 라이트박스가 열려 있으면 ←→가 뒤의 탭을 넘기지 않게(2027-01-02 검수) */
  if(e.target.closest('input,textarea'))return;
  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){ var i=ORDER.indexOf(cur); if(i<0)return; var j=(i+(e.key==='ArrowRight'?1:-1)+ORDER.length)%ORDER.length; show(ORDER[j]); }
 });

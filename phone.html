@@ -1067,7 +1067,7 @@ function profView(name){ var p=PI[name]; if(!p||!p.id) return peopleView(); var 
  h+='</div>'+momTab('')+'<button class="hi dk" data-v="home" aria-label="홈"></button></div>'; return h; }
 function peopleView(){ var h='<div class="scr app nb">'+sbar(false)+appHd('연락처',backTo('home'),'')+'<div class="body">';
  var list=PEOPLE.slice().sort(function(a,b){return (S.rel[b.n]||0)-(S.rel[a.n]||0);});
- list.forEach(function(p){ var r=S.rel[p.n]||0; h+='<button class="li" data-sheet="who:'+p.n+'">'+pav(p,40)+'<div><div class="nm">'+esc(p.n)+'</div><div class="sub">'+esc(p.card.split('.')[0].slice(0,26))+'</div></div><div class="rt">'+(r?'<span>'+stage(r)+'</span><span class="hz"><i style="width:'+r+'%"></i></span>':'<span style="color:#c4c4ca">아직</span>')+'</div></button>'; });
+ list.forEach(function(p){ var r=S.rel[p.n]||0; h+='<button class="li" data-sheet="who:'+p.n+'">'+pav(p,40)+'<div><div class="nm">'+esc(p.n)+'</div><div class="sub">'+esc(p.card.split('.')[0].split('(')[0].split('유저').join('당신').trim().slice(0,26))+'</div></div><div class="rt">'+(r?'<span>'+stage(r)+'</span><span class="hz"><i style="width:'+r+'%"></i></span>':'<span style="color:#c4c4ca">아직</span>')+'</div></button>'; });
  h+='</div><button class="hi dk" data-v="home" aria-label="홈"></button></div>'; return h; }
 function meView(){ var h='<div class="scr app nb">'+sbar(false)+appHd('나',backTo('home'),'')+'<div class="body">';
  h+='<div style="display:flex;align-items:center;gap:12px;padding:6px 14px 4px">'+pav(null,56)+'<div><div style="font-size:16px;font-weight:700">'+esc(P.name||'나')+'</div><div style="font-size:11.5px;color:#8e8e93">'+esc(myLine())+'</div></div></div>';
