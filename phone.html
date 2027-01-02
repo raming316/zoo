@@ -649,7 +649,8 @@ var NICK='익명 게시판에서 사람을 부르는 말(실명 대신): 고나�
 var NICK_F=NICK.split(' · 과의 유일한 남학생(신입) → 남자 하나').join(' · 올해 새로 온 1학년들 → 새내기들');
 function NICKX(){ var U=UP(); if(P.sex==='여'||!U.inDept||U.k==='staff') return NICK_F; if(U.k==='ta') return NICK.split(' · 과의 유일한 남학생(신입) → 남자 하나').join(' · 남자 조교 → 남조교'); if(U.yr!==1) return NICK.split(' · 과의 유일한 남학생(신입) → 남자 하나').join(' · 과의 유일한 남자 → 그 남자'); return NICK; }
 var EVENTS=[['2027-03-02','OT · 소극장 자기소개 · 주막 뒤풀이','14:00'],['2027-03-04','1학년 집합 · 과방','08:00'],['2027-03-08','수업 시작'],['2027-03-09','제작실습 조 편성 게시(과방)','10:00'],['2027-03-12','연출 지원 마감(사무실)','17:00'],['2027-03-15','제작실습 첫 리딩 · 연출 발표','13:00'],['2027-03-19','캐스팅표 게시','17:00'],['2027-03-26','달빛 소극장 알바 모집'],['2027-04-01','소극장 대관 추첨','10:00'],['2027-04-09','1학년 MT · 가평(1박)','15:00'],['2027-04-21','중간 실기 · 독백 발표','10:00'],['2027-05-12','대동제 주점 기획 회의(과방)','19:00'],['2027-05-19','대동제 · 연기과 주점(~21일)','17:00'],['2027-05-31','셋업 · 리허설 주간(~6.3)'],['2027-06-04','제작실습 공연(~5일) · 쫑파티','19:00'],['2027-06-18','기말 실기','10:00'],['2027-06-25','종강 총회 · 뒤풀이','19:00'],['2027-07-30','과 여름 모임(주막)','19:00'],['2027-09-01','2학기 개강'],['2027-09-06','2학기 조 편성 게시','10:00'],['2027-09-17','2학기 캐스팅표 게시','17:00'],['2027-10-15','가을 축제 · 연기과 쇼케이스','19:00'],['2027-11-22','셋업 · 리허설 주간(~25일)'],['2027-11-26','2학기 제작실습 공연(~27일)','19:00'],['2027-12-17','기말 실기 종료','10:00'],['2027-12-24','과 송년회(주막)','20:00'],['2027-10-18','졸업 공연 연습 시작(4학년 주역)'],['2028-02-04','졸업 공연(~5일)','19:00'],['2028-02-18','학위수여식 · 송별 뒤풀이','11:00'],['2028-03-02','다음 OT · 이제 선배','14:00']];
-function allEv(){ var a=EVENTS.slice(); (S&&S.cal||[]).forEach(function(c){ a.push([c.d,c.n,c.t||'',1]); }); if(S) a=a.concat(jobEvents()); a.sort(function(x,y){ return x[0]===y[0]?((x[2]||'99')<(y[2]||'99')?-1:1):(x[0]<y[0]?-1:1); }); return a; }
+var PUBEV=/수업 시작|개강|대동제|축제|쇼케이스|공연|학위수여식/; /* v1.24: 연기과 밖 사람(타과 · 학교 밖)에게 보이는 과 일정 = 공개 행사만 */
+function allEv(){ var a=(UP().inDept?EVENTS:EVENTS.filter(function(e){return PUBEV.test(e[1]);})).slice(); (S&&S.cal||[]).forEach(function(c){ a.push([c.d,c.n,c.t||'',1]); }); if(S) a=a.concat(jobEvents()); a.sort(function(x,y){ return x[0]===y[0]?((x[2]||'99')<(y[2]||'99')?-1:1):(x[0]<y[0]?-1:1); }); return a; }
 function upcoming(n){ return allEv().filter(function(e){ if(e[0]>S.d) return true; if(e[0]<S.d) return false; var em=e[2]?hm2m(e[2]):null; return em==null||em+180>nowM(); }).slice(0,n); }
 function evStr(e){ return md(e[0])+'('+wd(e[0])+') '+(e[2]?e[2]+' ':'')+e[1]+(e[3]===1?'(내 일정)':''); }
 function calParse(s){ var out=[]; String(s||'').split('|').forEach(function(x){ x=x.trim(); if(!x) return; var m=x.match(/^(\d{4}-)?(\d{1,2})[-.\/](\d{1,2})\s*(\d{1,2}:\d{2})?\s*(.*)$/); if(!m||!m[5]) return; var y=m[1]?m[1].slice(0,4):S.d.slice(0,4), d=y+'-'+pad(+m[2])+'-'+pad(+m[3]); if(!okd(d)||isNaN(dt(d).getTime())) return; var xd=dt(d); if(xd.getMonth()!==+m[2]-1||xd.getDate()!==+m[3]) return; if(!m[1]&&d<addD(S.d,-30)) d=(+y+1)+d.slice(4); out.push({d:d,t:m[4]||'',n:m[5].trim().slice(0,30)}); }); return out; }
@@ -733,9 +734,13 @@ function applyTag(S){
  if(!P.fix){ var u=g('u'); if(u) P.name=u.slice(0,12); var sx=g('g')||g('sex'); if(sx){ sx=sx.trim(); P.sex=/여|female|f/i.test(sx)?'여':(/남|male|m/i.test(sx)?'남':P.sex); } }
  S.cast=g('c')?g('c').split('|').map(function(x){return x.trim();}).map(who).filter(Boolean).slice(0,8):[];
  g('f').split('|').forEach(function(x){var m=x.split(':'); if(m.length<2)return; var n=who(m[0]),dv=num(m[1],0); if(!n)return; S.rel[n]=clamp((S.rel[n]||0)+clamp(dv,-5,3),0,100);});
- g('in').split('|').forEach(function(x){var m=x.split(':'); if(m.length<2)return; var k=rk(m[0].trim()),n=num(m[1],0); if(!k||n<=0||!roomOn(k))return; var cap=k==='g27'?12:k==='g1'?8:k==='office'?2:(k==='camp'||k==='moment')?5:6; S.un[k]=clamp((S.un[k]||0)+Math.min(n,cap),0,99);});
- if(typeof S.mo!=='number'||!(S.mo>=0)) S.mo=500000; var mo=num(String(g('mo')).split(',').join(''),0); if(mo){ var before=S.mo; S.mo=Math.max(0,(+S.mo||0)+mo); S.led=S.led||[]; if(S.mo!==before){ S.led.push({d:S.d,m:S.mo-before,e:(g('ev')||'').slice(0,16)}); if(S.led.length>6) S.led=S.led.slice(-6); } }
- var ev=g('ev'); if(ev){S.ev.push(md(S.d)+' '+ev.slice(0,50)); if(S.ev.length>6)S.ev=S.ev.slice(-6);}
+ /* v1.24: in · mo · ev 는 「이번 답변의 변화」인데 모델이 지난 태그(또는 규칙 예시)를 그대로 베끼면 매 턴 다시 더해졌다(미확인 4 → 36 · 결제 두세 번 차감). 직전에 적용한 값(S.lt)과 같으면 복사본으로 보고 건너뛴다 */
+ var LT0=S.lt||{}, nin=String(g('in')||'').trim(), nmo=String(g('mo')||'').split(',').join('').trim(), nev=String(g('ev')||'').trim();
+ var dupIn=!!nin&&nin===LT0.in, dupMo=!!nmo&&nmo===LT0.mo&&nev===LT0.ev, dupEv=!!nev&&nev===LT0.ev;
+ if(!dupIn) nin.split('|').forEach(function(x){var m=x.split(':'); if(m.length<2)return; var k=rk(m[0].trim()),n=num(m[1],0); if(!k||n<=0||!roomOn(k))return; var cap=k==='g27'?12:k==='g1'?8:k==='office'?2:(k==='camp'||k==='moment')?5:6; S.un[k]=clamp((S.un[k]||0)+Math.min(n,cap),0,99);});
+ if(typeof S.mo!=='number'||!(S.mo>=0)) S.mo=500000; var mo=dupMo?0:num(nmo,0); if(mo){ var before=S.mo; S.mo=Math.max(0,(+S.mo||0)+mo); S.led=S.led||[]; if(S.mo!==before){ S.led.push({d:S.d,m:S.mo-before,e:nev.slice(0,16)}); if(S.led.length>6) S.led=S.led.slice(-6); } }
+ var ev=dupEv?'':nev; if(ev){S.ev.push(md(S.d)+' '+ev.slice(0,50)); if(S.ev.length>6)S.ev=S.ev.slice(-6);}
+ S.lt={in:nin,mo:nmo,ev:nev};
  if(g('cal')) calAdd(S,calParse(g('cal')));
  if(g('team')){ var tm=teamParse(g('team')); if(tm){ tm.d=S.d; S.team=tm; } }
  S.n=(S.n||0)+1; return S; }
@@ -835,11 +840,13 @@ function tkey(k){ var p=PI[k], base=p?(p.id||('p'+PEOPLE.indexOf(p))):k; return 
 function talk(k){ return scGet(tkey(k),[]); }
 function talkSave(k,lines){ if(lines.length>45) lines=lines.slice(-45); return scSet(tkey(k),lines); }
 function tnow(lines){ var m=nowM(), d=S.d; if(lines&&lines.length){ var l=lines[lines.length-1]; if(l.d===S.d&&l.m!=null&&l.m>=m) m=l.m+1; } if(m>1439){ d=addD(d,1); m-=1440; } return {d:d,m:m}; }
+/* v1.24: 안 읽은 톡 n개는 「지금」 이전에 2~3분 간격으로 와 있던 것 — 마지막 줄보다는 뒤, 지금보다는 앞. 자리가 모자라면 1분 간격 */
+function tpast(lines,n){ var now=nowM(), step=3, start=now-(n-1)*step, d=S.d; if(lines&&lines.length){ var l=lines[lines.length-1]; if(l.d===S.d&&l.m!=null){ if(l.m+1>start){ step=(now-l.m-1>=n-1)?1:0; start=step?Math.max(l.m+1,now-(n-1)*step):l.m+1; } } } if(start<0) start=0; return {d:d,m:start,step:step}; }
 function dmUnread(name){ var n=Math.min(S.un[name]||0,12), p=PI[name], lines=talk(name);
  gen({prompt:'아래 인물이 유저에게 메신저로 보낸 톡 '+n+'개를 써 줘. 유저는 아직 답하지 않았다. 각 톡은 짧게(1~2문장), 시간이 조금씩 지나며 보낸 것처럼. 메신저는 사석이다 — 유저와의 관계에 맞는 높임을 쓴다. 결과는 JSON {"msgs":["",""]} 로만.',
   context:{인물:card(p),유저:userCtx(),지금:nowCtx(),마음:stage(S.rel[name]||0),지난대화:lines.slice(-8).map(function(x){return (x.f==='me'?'유저':name)+': '+x.t;}),규칙:RULE},
   format:'json',maxTokens:Math.min(1024,120+n*60),memory:{type:'message',target:name}},function(r){ if(!r)return; var ms=arr(r.data||r.text,'msgs'); if(!ms){toast('형식이 어긋났어요. 다시 눌러 주세요');return;} if(!ms.length){toast('받은 게 없어요. 다시 눌러 주세요');return;}
-  lines=talk(name); var t=tnow(lines); ms.slice(0,n).forEach(function(x,i){ var tx=clean(str(x),200); if(!tx) return; lines.push({f:'them',t:tx,d:t.d,m:t.m+i}); }); px(name+' 톡: '+clean(str(ms[ms.length-1]),40)); talkSave(name,lines); seen(name); draw(); }); }
+  lines=talk(name); var cnt=Math.min(ms.length,n), t=tpast(lines,cnt); ms.slice(0,n).forEach(function(x,i){ var tx=clean(str(x),200); if(!tx) return; lines.push({f:'them',t:tx,d:t.d,m:Math.min(t.m+i*t.step,1439)}); }); px(name+' 톡: '+clean(str(ms[ms.length-1]),40)); talkSave(name,lines); seen(name); draw(); }); }
 function dmReply(name,my){ var p=PI[name], lines=talk(name); var t=tnow(lines); lines.push({f:'me',t:my,d:t.d,m:t.m}); talkSave(name,lines); INP['r'+name]=''; draw();
  gen({prompt:'아래 인물이 유저의 메신저 메시지에 답장한다. 짧은 톡 1~3개로(각 1~2문장), 이 인물의 말투 그대로. 메신저는 사석이다 — 유저와의 관계에 맞는 높임을 쓴다(동기면 반말). 결과는 JSON {"msgs":["",""]} 로만.',
   context:{인물:card(p),유저:userCtx(),지금:nowCtx(),마음:stage(S.rel[name]||0),지난대화:lines.slice(-10).map(function(x){return (x.f==='me'?'유저':name)+': '+x.t;}),유저의새메시지:my,규칙:RULE},
@@ -862,7 +869,7 @@ function officeGen(){ var lines=talk('office'), n=clamp(S.un.office||1,1,3), p=P
 function board(){ return scGet('board',{posts:[],seq:0}); }
 function boardList(){ var B=board();
  var old=B.posts.slice(0,12).map(function(p){return p.title;}), tp=pick(TOPICS,3).join(', ');
- gen({prompt:'대학 익명 커뮤니티 「연기과 게시판」에 방금 새로 올라온 글 8개의 제목만 써 줘. 8개 중 3~4개는 지금 시각 · 방금 장면 · 최근 사건에서 나온 과 얘기(소문 · 집합 · 캐스팅 · 교수 · 연애 · 술자리), 나머지는 과와 상관없는 소소한 일상 글(아래 「일상 화제」 참고 — 그 낱말을 제목으로 그대로 쓰지 말고 구체적인 상황으로). 전에 올라온 글과 겹치지 않게. 제목 ≤30자, 에타 문체(반말 · 음슴체). 좋아요 수 · 댓글 수 · 몇 분/시간 전도 함께. 실명 금지(익명규칙). 결과는 JSON {"posts":[{"title":"","likes":0,"cm":0,"ago":""}]} 로만.',
+ gen({prompt:'대학 익명 커뮤니티 「'+BOARDNM()+'」에 방금 새로 올라온 글 8개의 제목만 써 줘. 8개 중 3~4개는 지금 시각 · 방금 장면 · 최근 사건에서 나온 과 얘기(소문 · 집합 · 캐스팅 · 교수 · 연애 · 술자리), 나머지는 과와 상관없는 소소한 일상 글(아래 「일상 화제」 참고 — 그 낱말을 제목으로 그대로 쓰지 말고 구체적인 상황으로). 전에 올라온 글과 겹치지 않게. 제목 ≤30자, 에타 문체(반말 · 음슴체). 좋아요 수 · 댓글 수 · 몇 분/시간 전도 함께. 실명 금지(익명규칙). 결과는 JSON {"posts":[{"title":"","likes":0,"cm":0,"ago":""}]} 로만.',
   context:{학과:DEPTX(),별명:NICKX(),익명규칙:ANONX(),문체:STYLEA,지금:nowCtx(),일상화제:tp,전에올라온글_다시쓰지않음:old.join(' / '),규칙:RULEA},
   format:'json',maxTokens:700,memory:false},function(r){ if(!r)return; var ps=arr(r.data||r.text,'posts'); if(!ps){toast('형식이 어긋났어요. 다시 눌러 주세요');return;}
   B=board(); var seenT={}; B.posts.forEach(function(p){seenT[normT(p.title)]=1;});
@@ -908,14 +915,14 @@ function genBtn(label,act,cls){ return '<button class="gen'+(cls?' '+cls:'')+'" 
 function lockView(){ var night=isNight(S); var h='<div class="scr '+(night?'wpn':'wp16')+' lock">'+sbar(true);
  h+='<div class="lk">'+ico('lock')+'</div><div class="dt">'+esc(kd(S.d))+'</div><div class="ck">'+fmt(S.m!=null?S.m:CLK[S.t])+'</div><div class="pl">'+esc(S.l||'한결예술대학교')+' · '+esc(S.w)+'</div>';
  h+='<div class="nstack">'; var nts=[];
- Object.keys(S.un).forEach(function(k){ var n=S.un[k]; if(!n)return; if((ROOMS[k]||k==='camp')&&!roomOn(k)) return; if(PI[k]){ var last=talk(k).filter(function(x){return x.f!=='me';}).slice(-1)[0]; nts.push({k:'room:'+k,ic:'talk',nm:k,tx:n+'개의 새 메시지'+(last?' · '+last.t:''),ord:0}); }
+ Object.keys(S.un).forEach(function(k){ var n=S.un[k]; if(!n)return; if((ROOMS[k]||k==='camp')&&!roomOn(k)) return; if(PI[k]){ nts.push({k:'room:'+k,ic:'talk',nm:k,tx:n+'개의 새 메시지',ord:0}); } /* v1.24: 미리보기는 새 메시지가 아니라 옛 마지막 줄이었음 → 개수만 */
   else if(ROOMS[k]) nts.push({k:'room:'+k,ic:k==='office'?'notice':'talk',nm:ROOMS[k].nm,tx:n+'개의 새 메시지',ord:1}); else if(k==='camp') nts.push({k:'camp',ic:'camp',nm:'캠타',tx:'내 글과 관심 글에 새 반응 '+n+'개',ord:2}); else if(k==='moment') nts.push({k:'moment',ic:'moment',nm:'모먼트',tx:'새 게시물과 알림 '+n+'개',ord:2}); });
  nts.sort(function(a,b){return a.ord-b.ord;}); if(nts.length>5){ var extra=nts.length-5; nts=nts.slice(0,5); nts[0].tx=nts[0].tx+' · 외 '+extra+'곳'; } nts.reverse();
  nts.forEach(function(x){ h+='<button class="nt" data-v="'+x.k+'">'+appIc(x.ic,36)+'<div class="tx"><b>'+esc(x.nm)+'</b><span>'+esc(x.tx)+'</span></div><div class="tm">지금</div></button>'; });
  h+='</div><div class="quick"><i>'+ico('torch')+'</i><i>'+ico('cam')+'</i></div><button class="handle" data-v="home" style="width:100%;color:#fff">눌러서 열기</button><button class="hi" data-v="home" aria-label="홈"></button></div>';
  return h; }
 function dday(d){ var n=Math.round((dt(d).getTime()-dt(S.d).getTime())/864e5); return n===0?'D-DAY':(n>0?'D-'+n:'D+'+(-n)); }
-function widgets(){ var nx=upcoming(1)[0], lc=lecNow(), ln=lecNext(); var a=nx?'<button class="w" data-v="cal"><small>'+esc(dday(nx[0]))+' · '+esc(md(nx[0]))+'('+wd(nx[0])+')'+(nx[2]?' '+nx[2]:'')+'</small><b>'+esc(nx[1])+'</b><span>'+(nx[3]===1?'내 일정':nx[3]===2?'달빛 알바':'연기과 일정')+'</span></button>':'<button class="w" data-v="cal"><small>일정</small><b>비어 있음</b><span>캘린더</span></button>';
+function widgets(){ var nx=upcoming(1)[0], lc=lecNow(), ln=lecNext(); var a=nx?'<button class="w" data-v="cal"><small>'+esc(dday(nx[0]))+' · '+esc(md(nx[0]))+'('+wd(nx[0])+')'+(nx[2]?' '+nx[2]:'')+'</small><b>'+esc(nx[1])+'</b><span>'+(nx[3]===1?'내 일정':nx[3]===2?'달빛 알바':(UP().inDept?'연기과 일정':'학교 일정'))+'</span></button>':'<button class="w" data-v="cal"><small>일정</small><b>비어 있음</b><span>캘린더</span></button>';
  var b=UP().tt?'<button class="w" data-v="'+(lc||ln?'tt':'me')+'"><small>지갑 '+won(S.mo||0)+'</small><b>'+esc(lc?lc[3]:(ln?fmt(ln.c[1])+' '+ln.c[3]:'수업 없음'))+'</b><span>'+esc(lc?'수업 중 · ~'+fmt(lc[2])+' '+lc[4]:(ln?(ln.when==='오늘'?'다음 수업':ln.when+' 첫 수업')+' · '+ln.c[4]:(inSem(S.d)?'오늘은 끝':'방학 · OT 주간')))+'</span></button>':'<button class="w" data-v="me"><small>지갑</small><b>'+esc(won(S.mo||0))+'</b><span>'+esc(S.job?'달빛 알바 중':'내 정보')+'</span></button>';
  return '<div class="wdg">'+a+b+'</div>'; }
 function homeView(){ var h='<div class="scr wp17 home">'+sbar(true)+widgets()+'<div class="grid">';
@@ -964,14 +971,15 @@ function roomView(k){ var R=ROOMS[k], p=PI[k], ls=talk(k), un=S.un[k]||0, title=
 /* 캠타 공통 */
 function campTab(on){ var T=[['camphome','home','홈'],['tt','grid','시간표'],['camp','list','게시판'],['alerts','bell','알림'],['me','person','내 정보']].filter(function(t){ return t[0]!=='tt'||UP().tt; }); return '<div class="tab">'+T.map(function(t){return '<button'+(t[0]===on?' class="on"':'')+' data-v="'+t[0]+'">'+ico(t[1])+t[2]+'</button>';}).join('')+'</div>'; }
 function pItem(p,hot){ return '<button class="pi" data-v="post:'+p.id+'"><h4>'+(hot?'<em>HOT</em>':'')+(p.mine?'<em style="background:#eef4ff;color:#1f5fa8">내 글</em>':'')+esc(p.title)+'</h4>'+(p.pv&&!/^\d+$/.test(p.pv)?'<div class="pv">'+esc(p.pv)+'</div>':'')+'<div class="mt">'+esc(md(p.d||S.d))+' '+esc(p.ago)+' · 익명<span class="l">'+ico('thumb')+' '+p.likes+'</span><span class="c">'+ico('cmt')+' '+p.cm+'</span></div></button>'; }
-function campView(){ var B=board(), h='<div class="scr app et">'+sbar(false)+appHd('연기과 게시판','camphome','')+'<div class="body">'+genBtn(B.posts.length?'새 글 받기':'오늘의 글 받기','board','r');
+function BOARDNM(){ return UP().inDept?'연기과 게시판':'한결예대 게시판'; } /* v1.24: 타과생 · 학교 밖 사람에겐 학교 단위 이름 */
+function campView(){ var B=board(), h='<div class="scr app et">'+sbar(false)+appHd(BOARDNM(),'camphome','')+'<div class="body">'+genBtn(B.posts.length?'새 글 받기':'오늘의 글 받기','board','r');
  if(!B.posts.length) h+='<div class="empty">아직 글을 안 불러왔어요.<br>위 버튼으로 오늘의 글을 받아요.</div>';
  B.posts.forEach(function(p,i){ h+=pItem(p,i===0&&p.likes>=20); });
  h+='<div style="height:64px"></div></div><button class="fab" data-v="write" aria-label="글쓰기">'+ico('pen')+'</button>'+campTab('camp')+'<button class="hi dk" data-v="home" aria-label="홈"></button></div>'; return h; }
 function campHome(){ var B=board(), hot=B.posts.slice().sort(function(a,b){return b.likes-a.likes;}).slice(0,3), mine=B.posts.filter(function(p){return p.mine;}), off=talk('office').slice(-1)[0];
  var h='<div class="scr app et">'+sbar(false)+appHd('캠타','home','<button data-v="alerts" aria-label="알림">'+ico('bell')+'</button>')+'<div class="body">';
  var lcl=lecLine(), UC=UP(); h+='<div class="card" style="background:#fff;border:1px solid #eee"><b>한결예술대학교 · '+esc(UC.k==='student'?'연기과 '+UC.co:(UC.inDept?'연기과':(P.pos||'').split('(')[0].trim().slice(0,16)||'재학생'))+'</b><div style="font-size:13px">'+esc(kd(S.d))+' · '+fmt(nowM())+'</div>'+(lcl?'<div style="font-size:11.5px;color:#d63a2c;margin-top:2px">'+esc(lcl)+'</div>':'')+(UC.office?'<div style="font-size:11.5px;color:#8e8e93;margin-top:2px">'+esc(off?off.t.slice(0,60):'학과 공지 없음')+'</div>':'')+'</div>';
- h+='<div class="card" style="background:#fff;border:1px solid #eee"><b>즐겨찾는 게시판</b><button class="row" data-v="camp" style="width:100%"><span>연기과 게시판</span><span style="color:#c4c4ca">›</span></button>'+['자유게시판','비밀게시판','졸업생 게시판','장터 · 과외'].map(function(x){return '<div class="row" style="color:#9a9aa0"><span>'+x+'</span><span style="font-size:10.5px;color:#c4c4ca">준비 중</span></div>';}).join('')+'</div>';
+ h+='<div class="card" style="background:#fff;border:1px solid #eee"><b>즐겨찾는 게시판</b><button class="row" data-v="camp" style="width:100%"><span>'+BOARDNM()+'</span><span style="color:#c4c4ca">›</span></button>'+['자유게시판','비밀게시판','졸업생 게시판','장터 · 과외'].map(function(x){return '<div class="row" style="color:#9a9aa0"><span>'+x+'</span><span style="font-size:10.5px;color:#c4c4ca">준비 중</span></div>';}).join('')+'</div>';
  h+='<div class="card" style="background:#fff;border:1px solid #eee;padding:6px 0"><b style="padding:6px 14px 0">HOT 게시물</b>'+(hot.length?hot.map(function(p){return pItem(p,true);}).join(''):'<div style="padding:8px 14px;color:#8e8e93">게시판에서 글을 받아 오면 여기 떠요</div>')+'</div>';
  if(mine.length) h+='<div class="card" style="background:#fff;border:1px solid #eee;padding:6px 0"><b style="padding:6px 14px 0">내가 쓴 글</b>'+mine.slice(0,3).map(function(p){return pItem(p,false);}).join('')+'</div>';
  h+='</div>'+campTab('camphome')+'<button class="hi dk" data-v="home" aria-label="홈"></button></div>'; return h; }
@@ -985,13 +993,13 @@ function alertsView(){ var B=board(), items=[]; B.posts.filter(function(p){retur
  if(!items.length) h+='<div class="empty">아직 알림이 없어요.<br>글을 쓰면 댓글 알림이 여기 와요.</div>';
  items.slice(0,20).forEach(function(x){ h+='<button class="pi" data-v="post:'+x.p.id+'"><h4>'+ico('cmt','i','color:#1f7ae0')+' 내 글에 새 댓글</h4><div class="pv">'+esc(x.t)+'</div><div class="mt">'+esc(x.p.title)+'</div></button>'; });
  h+='</div>'+campTab('alerts')+'<button class="hi dk" data-v="home" aria-label="홈"></button></div>'; return h; }
-function writeView(){ var h='<div class="scr app et">'+sbar(false)+appHd('글쓰기','camp','<span style="font-size:12px;color:#8e8e93;font-weight:400">연기과 게시판 · 익명</span>')+'<div class="body" style="padding:6px 14px">';
+function writeView(){ var h='<div class="scr app et">'+sbar(false)+appHd('글쓰기','camp','<span style="font-size:12px;color:#8e8e93;font-weight:400">'+BOARDNM()+' · 익명</span>')+'<div class="body" style="padding:6px 14px">';
  h+='<input id="zpWt" placeholder="제목" maxlength="40" value="'+esc(INP.wt||'')+'" style="border-bottom:1px solid #eee;padding:10px 2px;font-size:15px;font-weight:600">';
  h+='<textarea id="zpWb" placeholder="내용을 입력하세요. 과 사람들은 별명으로 부르는 게 안전해요." maxlength="400" style="width:100%;min-height:200px;border:0;outline:0;resize:none;font:inherit;font-size:13.5px;line-height:1.6;padding:10px 2px;color:#111;background:transparent">'+esc(INP.wb||'')+'</textarea>';
  h+='<div style="font-size:11px;color:#8e8e93;padding:4px 2px">익명 · 올리면 첫 댓글들이 곧 달려요. 과 사람들도 이 글을 보게 돼요.</div></div>';
  h+='<div class="act2" style="padding:8px 14px 24px"><button data-write="1"'+(BUSY?' disabled':'')+' style="background:#e8372a">'+(BUSY?'올리는 중…':'올리기')+'</button><button class="o" data-v="camp">취소</button></div><button class="hi dk" data-v="home" aria-label="홈"></button></div>'; return h; }
 function postView(id){ var B=board(), p=null; B.posts.forEach(function(x){if(x.id===id)p=x;}); if(!p) return campView();
- var h='<div class="scr app et">'+sbar(false)+appHd('연기과 게시판',backTo('camp'),'')+'<div class="body">';
+ var h='<div class="scr app et">'+sbar(false)+appHd(BOARDNM(),backTo('camp'),'')+'<div class="body">';
  h+='<div class="post"><div class="u"><span class="avg pav">'+ico('person','')+'</span><div><b>'+(p.mine?'익명(나)':'익명')+'</b><small>'+esc(md(p.d||S.d))+' · '+esc(p.ago)+'</small></div></div><h3>'+esc(p.title)+'</h3>';
  if(p.body){ h+='<p>'+esc(p.body)+'</p><div class="cnt"><span class="l">'+ico('thumb')+' '+p.likes+'</span><span class="c">'+ico('cmt')+' '+p.cm+'</span></div></div>';
   (p.comments||[]).forEach(function(c,ci){ var me=c.w==='나', w=me?'익명(나)':c.w==='글쓴이'?'익명(글쓴이)':'익명'; h+='<div class="cmt'+(c.re?' re':'')+'">'+(c.re?'<span class="ra">'+ico('reply')+'</span>':'')+'<div class="u'+(c.w==='글쓴이'?' w':'')+(me?'" style="color:#1f5fa8':'')+'"><span class="avg pav">'+ico('person','')+'</span>'+w+'<div class="ops"><button data-clike="'+p.id+':'+ci+'"'+(c.ml?' class="on"':'')+' aria-label="추천">'+ico('thumb')+'</button></div></div><p>'+esc(c.t)+'</p><div class="mt">'+esc(md(c.d||p.d||S.d))+' <b>'+ico('thumb')+' '+(c.likes||0)+'</b></div></div>'; });
